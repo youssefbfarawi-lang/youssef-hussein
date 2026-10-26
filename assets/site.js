@@ -6,6 +6,21 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const AR = doc.lang === "ar";
+  const L = AR ? { close: "إغلاق القائمة", open: "فتح القائمة", copied: "تم النسخ" } : { close: "Close menu", open: "Open menu", copied: "Copied" };
+  const BASE = ((document.currentScript && document.currentScript.src) || "assets/site.js").replace(/site\.js(\?.*)?$/, "");
+
+  /* ---------- language switch: slide the knob, fade, then go ---------- */
+  $$(".lang-sw").forEach(sw => sw.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    try { localStorage.setItem("yh-lang", sw.dataset.cur === "en" ? "ar" : "en"); } catch (_) {}
+    try { sessionStorage.setItem("yh-intro", "1"); } catch (_) {}
+    sw.classList.add("go");
+    const href = sw.getAttribute("href") + location.hash;
+    setTimeout(() => doc.classList.add("lang-leave"), 220);
+    setTimeout(() => { location.href = href; }, reduce ? 0 : 480);
+  }));
 
   /* ---------- mobile menu ---------- */
   const menuBtn = $(".menu-btn"), links = $(".links");
@@ -13,7 +28,7 @@
     const setMenu = open => {
       links.classList.toggle("show", open);
       menuBtn.setAttribute("aria-expanded", open);
-      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuBtn.setAttribute("aria-label", open ? L.close : L.open);
     };
     menuBtn.addEventListener("click", e => { e.stopPropagation(); setMenu(!links.classList.contains("show")); });
     links.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
@@ -47,7 +62,12 @@
     walk(el);
     $$(".wd,.w", el).forEach(s => s.setAttribute("aria-hidden", "true"));
   };
-  $$("[data-split]").forEach(el => { el.classList.add("split"); splitText(el, "chars"); });
+  /* Arabic letters join, so Arabic text animates word by word instead of letter by letter */
+  $$("[data-split]").forEach(el => {
+    const arabic = /[\u0600-\u06FF]/.test(el.textContent);
+    if (AR && arabic) { el.classList.add("words"); splitText(el, "words"); }
+    else { if (AR) el.setAttribute("dir", "ltr"); el.classList.add("split"); splitText(el, "chars"); }
+  });
   $$("[data-words]").forEach(el => { el.classList.add("words"); splitText(el, "words"); });
 
   /* ---------- reveal on load + on scroll ---------- */
@@ -234,10 +254,23 @@
     ["word", "Microsoft Word", "Used for document writing and formatting"],
     ["powerpoint", "Microsoft PowerPoint", "Used for presentation design and slideshows"]
   ];
+  const APPS_AR = {
+    higgsfield: "لفيديوهات الذكاء الاصطناعي وإعلانات UGC وحركات الكاميرا السينمائية",
+    flow: "لتوليد لقطات فيديو سينمائية بالذكاء الاصطناعي باستخدام Veo",
+    magnific: "استوديو متكامل لتوليد الصور والفيديو بالذكاء الاصطناعي وتعديلها وتكبيرها",
+    premiere: "لمونتاج الإعلانات والقص والصوت والتصدير النهائي",
+    aftereffects: "للموشن جرافيك والمحتوى المتحرك",
+    photoshop: "للتصميم وتعديل الصور والموك أب",
+    illustrator: "لتصميم الشعارات والأيقونات والرسومات",
+    indesign: "لتنسيق الصفحات وتصميم المطبوعات",
+    word: "لكتابة المستندات وتنسيقها",
+    powerpoint: "لتصميم العروض التقديمية"
+  };
+  if (AR) APPS.forEach(a => { if (APPS_AR[a[0]]) a[2] = APPS_AR[a[0]]; });
   $$("[data-ticker]").forEach(box => {
     const track = $(".track", box);
     const one = (hidden) => APPS.map(([k, n, d]) =>
-      `<div class="app" ${hidden ? 'aria-hidden="true"' : 'tabindex="0"'}><img src="assets/img/icon-${k}.png" alt="${hidden ? "" : n}" width="58" height="58" loading="lazy"><div class="tip"><strong>${n}</strong><span>${d}</span></div></div>`).join("");
+      `<div class="app" ${hidden ? 'aria-hidden="true"' : 'tabindex="0"'}><img src="${BASE}img/icon-${k}.png" alt="${hidden ? "" : n}" width="58" height="58" loading="lazy"><div class="tip"><strong>${n}</strong><span>${d}</span></div></div>`).join("");
     track.innerHTML = one(false) + one(true) + one(true);
     let x = 0, last = performance.now(), speed = 1, target = 1;
     box.addEventListener("mouseenter", () => target = .5);
@@ -275,7 +308,7 @@
   $$(".faq").forEach(list => list.addEventListener("click", e => {
     const c = e.target.closest(".copy");
     if (c) {
-      const orig = c.textContent, done = () => { c.textContent = "Copied"; setTimeout(() => c.textContent = orig, 1300); };
+      const orig = c.textContent, done = () => { c.textContent = L.copied; setTimeout(() => c.textContent = orig, 1300); };
       const sel = () => { const r = document.createRange(); r.selectNodeContents(c); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
       try { navigator.clipboard.writeText(c.dataset.copy).then(done, sel); } catch (_) { sel(); }
       return;
@@ -469,7 +502,7 @@ void main(){
     cvBox.addEventListener("click", e => {
       const c = e.target.closest(".copy"); if (!c) return;
       const orig = c.textContent;
-      try { navigator.clipboard.writeText(c.dataset.copy).then(() => { c.textContent = "Copied"; setTimeout(() => c.textContent = orig, 1300); }, () => {}); } catch (_) {}
+      try { navigator.clipboard.writeText(c.dataset.copy).then(() => { c.textContent = L.copied; setTimeout(() => c.textContent = orig, 1300); }, () => {}); } catch (_) {}
     });
     document.addEventListener("keydown", e => {
       if (cvBox.hidden) return;
