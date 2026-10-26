@@ -684,4 +684,12 @@ html[dir="rtl"] .cv-lang i::after{inset:0 0 0 auto;transform-origin:right;backgr
 }
 html[lang="ar"] .faq .copy{display:inline-block;width:auto;max-width:max-content}
 html[lang="ar"] bdi{unicode-bidi:isolate;direction:ltr}
-@media (max-width:760px){html[lang="ar"] .hero .title{min-height:2.7em;display:flex;align-items:center;justify-content:center}}
+
+/* Arabic hero title: word-by-word swap */
+html[lang="ar"] .hero .title{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:.28em}
+.title .tw{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(.4em) scale(.96)}
+.title.tw-in .tw{opacity:1;filter:none;transform:none;transition:opacity .55s ease,filter .7s ease,transform .8s var(--ease);transition-delay:calc(var(--i)*110ms)}
+.title.tw-out .tw{opacity:0;filter:blur(12px);transform:translateY(-.35em) scale(1.03);transition:opacity .45s ease,filter .5s ease,transform .55s var(--ease);transition-delay:calc(var(--i)*70ms)}
+/* RTL: About page text starts on the right */
+html[dir="rtl"] .profile{text-align:right}
+html[dir="rtl"] .info .sign{text-align:right}

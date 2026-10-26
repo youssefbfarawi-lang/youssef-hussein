@@ -229,6 +229,29 @@
     const words = el.dataset.type.split("|");
     el.setAttribute("aria-label", words.join(", "));
     if (reduce) { el.textContent = words[0]; return; }
+    if (AR) {
+      /* Arabic: letters must stay joined, so phrases swap word by word with a soft blur instead of being typed */
+      const paint = k => { el.innerHTML = words[k].split(" ").map((t, i) => `<span class="tw" style="--i:${i}">${t}</span>`).join(" "); };
+      const fit = () => {
+        el.style.minHeight = "";
+        let h = 0; words.forEach((_, k) => { paint(k); h = Math.max(h, el.offsetHeight); });
+        el.style.minHeight = h + "px"; paint(cur);
+        el.classList.add("tw-in");
+      };
+      let cur = 0;
+      fit(); addEventListener("resize", fit);
+      if (document.fonts) document.fonts.ready.then(fit);
+      const swap = () => {
+        el.classList.add("tw-out");
+        setTimeout(() => {
+          cur = (cur + 1) % words.length; paint(cur);
+          el.classList.remove("tw-out", "tw-in"); void el.offsetWidth; el.classList.add("tw-in");
+          setTimeout(swap, 3400);
+        }, 650);
+      };
+      if (hasIntro) addEventListener("intro:open", () => setTimeout(swap, 3000), { once: true }); else setTimeout(swap, 3000);
+      return;
+    }
     let w = 0, i = words[0].length, dir = -1;
     const tick = () => {
       const word = words[w];
