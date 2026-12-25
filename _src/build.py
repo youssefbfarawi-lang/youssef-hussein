@@ -212,7 +212,7 @@ def chips(items):
 # Graphic design: /design  and /design-about
 # The two never link to each other, and each has its own copy, FAQ, CV and social links.
 SVG = {m[0]: m[1] for m in re.findall(r'aria-label="(Facebook|Behance|LinkedIn|Instagram)">(<svg.*?</svg>)', FOOTER, re.S)}
-SVG["WhatsApp"] = re.search(r'(<svg(?:(?!<svg).)*?</svg>)WhatsApp', CV, re.S).group(1)
+SVG["WhatsApp"] = '<svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M45 177A96 96 0 1 1 79 211l-34 10a8 8 0 0 1-10-10z"/><path d="M88 110a28 28 0 0 1 28-28l12 28-12 18a48 48 0 0 0 16 16l18-12 28 12a28 28 0 0 1-28 28 62 62 0 0 1-62-62z"/></svg>'
 UP = re.search(r'<button class="totop".*?</button>', FOOTER, re.S).group(0)
 FAQ_ITEM = re.search(r'<svg.*?</svg>', FAQ, re.S).group(0)
 URL = {"Instagram": INSTA, "Facebook": "https://www.facebook.com/youssefhusseinai/",

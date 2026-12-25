@@ -927,3 +927,13 @@ html[dir="rtl"] .dz-go .arr svg{transform:scaleX(-1)}
 @media (max-width:760px){.end-foot .pages{margin-top:0}.end-foot .pages a{padding:6px 0}}
 .svc-sec .card.svc:nth-child(5){--c:255,96,140}
 .svc-sec .card.svc:nth-child(6){--c:52,190,240}
+/* a little more room in the end card, page names pushed to the very bottom */
+.cta.end{padding-top:92px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px));gap:22px}
+.cta.end::before{background:radial-gradient(560px 220px at 50% 165px,rgba(40,74,236,.95) 0,rgba(40,74,236,.86) 45%,rgba(40,74,236,.4) 75%,transparent 100%),linear-gradient(transparent 62%,rgba(26,52,196,.7) 100%)}
+.end-foot{margin-top:52px}
+.end-foot .pages{margin-top:52px}
+@media (max-width:760px){
+  .cta.end{padding-top:68px;gap:18px}
+  .cta.end::before{background:radial-gradient(310px 210px at 50% 145px,rgba(40,74,236,.95) 0,rgba(40,74,236,.86) 50%,rgba(40,74,236,.4) 80%,transparent 100%),linear-gradient(transparent 55%,rgba(26,52,196,.75) 100%)}
+  .end-foot{margin-top:36px}.end-foot .pages{margin-top:26px}
+}

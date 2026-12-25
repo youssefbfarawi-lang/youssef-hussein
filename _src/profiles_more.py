@@ -36,7 +36,7 @@ MORE = {
    (CAPTION, "Captions &amp; Titles", "Clean, readable captions and on-screen text in Arabic or English, timed to the voice.", ["Arabic", "English", "On-screen text"]),
    (SOUND, "Sound &amp; Color", "Music, sound effects, balanced voice levels and color correction, so the video feels finished.", ["Music", "Sound effects", "Color"]),
   ],
-  "closing": "Let’s edit your next video", "social": ["LinkedIn", "WhatsApp"],
+  "closing": "Let’s edit your next video", "social": ["WhatsApp"],
   "statement": [
    ["I’m Youssef, a", "*video editor"],
    ["I take your", "*raw footage", "and find", "*the story", "inside it."],
@@ -95,7 +95,7 @@ MORE = {
    (CHAT, "Page Management", "Publishing on time and keeping your pages active, organized and consistent.", ["Facebook", "Instagram", "Publishing"]),
    (CHART, "Performance Review", "A clear look at which posts worked and which didn’t, and what we change next month.", ["Reach", "Engagement", "Next steps"]),
   ],
-  "closing": "Let’s get your pages moving", "social": ["LinkedIn", "WhatsApp"],
+  "closing": "Let’s get your pages moving", "social": ["WhatsApp"],
   "statement": [
    ["I’m Youssef, a", "*social media specialist"],
    ["I learn", "*who your customers are", "and", "*what they care about"],
@@ -154,7 +154,7 @@ MORE = {
    (SPLIT, "Creative Testing", "Testing different hooks, visuals and offers against each other, so the budget goes to the ad that works.", ["Hooks", "Visuals", "Offers"]),
    (CHART, "Tracking &amp; Reports", "Simple reports that show what you spent, what came back and what we change next.", ["Cost per result", "Spend", "Next steps"]),
   ],
-  "closing": "Let’s launch your next campaign", "social": ["LinkedIn", "WhatsApp"],
+  "closing": "Let’s launch your next campaign", "social": ["WhatsApp"],
   "statement": [
    ["I’m Youssef, a", "*media buyer"],
    ["I run ads on", "*Facebook", "and", "*Instagram", "for the Egyptian market."],
