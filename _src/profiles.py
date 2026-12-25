@@ -12,7 +12,7 @@ REMOTE = ("Do you work with clients remotely?", "<p>Yes. I work fully remotely w
 
 PROFILES = {
  "ai": {
-  "key": "ai", "role": "AI Ads Creator", "glow": "", "home": "./", "about_page": "about.html",
+  "key": "ai", "role": "AI Ads Creator", "glow": "", "home": "ai.html", "about_page": "ai-about.html",
   "lede": "I turn your product photos into video ads people stop to watch.",
   "wa": "Hi Youssef, I want an AI ad for my product",
   "work_title": "Recent AI ads", "svc_title": "What I can make for you",
@@ -62,7 +62,7 @@ PROFILES = {
    ],
   },
   "cv": {
-   "file": "Youssef_Hussein_AI_Ads_CV.pdf", "site": "youssefhussein.com",
+   "file": "Youssef_Hussein_AI_Ads_CV.pdf", "site": "youssefhussein.com/ai",
    "lead": "AI video ads, UGC-style ads and product photography",
    "about": "I produce video ads, UGC-style ads and product photography with AI for brands and advertising agencies. I handle the full process: concept, storyboard, image generation, animation, and the final edit with music and sound. Every shot is built from the client’s real product photos and checked for accuracy before it is animated. I deliver on time and keep learning as the tools change.",
    "skills": [

@@ -2,9 +2,9 @@
 
 Separate profiles. The only link between them is the tiny row of page names
 at the very bottom (pages_row), which is there for Youssef himself:
-  AI ads:          index.html, about.html
+  AI ads:          ai.html, ai-about.html
   Graphic design:  design.html, design-about.html
-  Both together:   ai-design.html, ai-design-about.html
+  Both together:   index.html, about.html  (the main domain)
   Video editing:   video-editing.html, video-editing-about.html
   Social media:    social-media.html, social-media-about.html
   Media buying:    media-buying.html, media-buying-about.html
@@ -221,7 +221,7 @@ from profiles import PROFILES  # noqa: E402
 from profiles_more import MORE  # noqa: E402
 from profile_both import BOTH  # noqa: E402
 PROFILES = {**PROFILES, **MORE, **BOTH}
-ROW = [("./", "AI Ads"), ("design.html", "Design"), ("ai-design.html", "AI + Design"), ("video-editing.html", "Video Editing"), ("social-media.html", "Social Media"), ("media-buying.html", "Media Buying")]
+ROW = [("./", "AI + Design"), ("ai.html", "AI Ads"), ("design.html", "Design"), ("video-editing.html", "Video Editing"), ("social-media.html", "Social Media"), ("media-buying.html", "Media Buying")]
 
 
 def statement(rows):
@@ -372,15 +372,16 @@ def profile_home(P):
 AI, DE = PROFILES["ai"], PROFILES["design"]
 # file: (profile, nav key, title, description, clean path, main, intro animation)
 PAGES = {
-    "index.html": (AI, "home", "Youssef Hussein | AI Ads Creator", "AI video ads, AI UGC ads and AI product photography made from your real product photos.", "", profile_home(AI), True),
-    "about.html": (AI, "about", "About Youssef Hussein | AI Ads Creator", "Youssef Hussein, AI ads creator based in Egypt: profile, experience and how I work.", "about", about(AI), False),
+    "ai.html": (AI, "home", "Youssef Hussein | AI Ads Creator", "AI video ads, AI UGC ads and AI product photography made from your real product photos.", "ai", profile_home(AI), True),
+    "ai-about.html": (AI, "about", "About Youssef Hussein | AI Ads Creator", "Youssef Hussein, AI ads creator based in Egypt: profile, experience and how I work.", "ai-about", about(AI), False),
     "design.html": (DE, "home", "Youssef Hussein | Graphic Designer", "Social media design, brand identity, logos and print design by Youssef Hussein.", "design", profile_home(DE), True),
     "design-about.html": (DE, "about", "About Youssef Hussein | Graphic Designer", "Youssef Hussein, graphic designer based in Egypt: profile, experience and how I work.", "design-about", about(DE), False),
 }
 
 for _P in [*MORE.values(), *BOTH.values()]:
     _h, _a = _P["home"], _P["about_page"]
-    PAGES[_h] = (_P, "home", _P["title"], _P["desc"], _h[:-5], profile_home(_P), True)
+    _f = "index.html" if _h == "./" else _h
+    PAGES[_f] = (_P, "home", _P["title"], _P["desc"], "" if _h == "./" else _h[:-5], profile_home(_P), True)
     PAGES[_a] = (_P, "about", _P["about_title"], _P["about_desc"], _a[:-5], about(_P), False)
 
 for name, (P, cur, title, desc, path, main, intro) in PAGES.items():

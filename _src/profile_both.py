@@ -5,7 +5,7 @@ AI, DE = PROFILES["ai"], PROFILES["design"]
 ROLE = "AI Ads Creator &amp; Graphic Designer"
 BOTH = {"both": {
   "key": "both", "role": ROLE, "glow": "b", "palette": "home",
-  "home": "ai-design.html", "about_page": "ai-design-about.html",
+  "home": "./", "about_page": "about.html",
   "title": "Youssef Hussein | " + ROLE,
   "desc": "AI video ads, AI product photography, social media design and brand identity by Youssef Hussein.",
   "about_title": "About Youssef Hussein | " + ROLE,
@@ -59,7 +59,7 @@ BOTH = {"both": {
    ],
   },
   "cv": {
-   "file": "Youssef_Hussein_AI_Ads_and_Design_CV.pdf", "site": "youssefhussein.com/ai-design",
+   "file": "Youssef_Hussein_AI_Ads_and_Design_CV.pdf", "site": "youssefhussein.com",
    "lead": "AI video ads, product images, social media design and branding",
    "about": "I am an AI ads creator and graphic designer, working in both fields today. With AI, I produce video ads, UGC-style ads and product photography, from concept and storyboard to the final edit with sound. In design, I create social media content, brand identities, logos and print. Doing both means the ads and the designs of a brand share the same look and message. I deliver on time and keep every product accurate to the real thing.",
    "skills": [
