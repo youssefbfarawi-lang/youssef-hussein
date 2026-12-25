@@ -230,7 +230,10 @@
      Scroll, sideways swipe and a slow drift all move it. */
   function helix(track, cards, load, save) {
     const stage = $(".hx-stage", track), section = track.closest("section");
-    const items = cards.map(el => ({ el, v: $("video", el), c: 0, on: null }));
+    const items = cards.map(el => {
+      const dim = document.createElement("i"); dim.className = "hx-dim"; $(".wk-media", el).appendChild(dim);
+      return { el, dim, v: $("video", el), c: 0, on: null };
+    });
 
     /* the curve, left to right: x, y as shares of the stage */
     const P = [[-.15, .82], [0, .80], [.07, .798], [.13, .78], [.2, .75], [.25, .70], [.3, .625], [.36, .54], [.42, .468], [.47, .443], [.52, .443],
@@ -284,17 +287,17 @@
         const e = reduce || born > 4 ? 1 : out(Math.max(0, Math.min(1, (born - .1 - (at / total + .5) * 1.1) / 1.7)));
         const d = at + (1 - e) * (total / 2 + 3 - at * .35), ad = Math.abs(d), x = X(d) * dir, n = .5 + x / W;
         const far = n < -.2 || n > 1.2 || e === 0;
-        if (far) { if (o.on !== "off") { o.on = "off"; o.el.style.visibility = "hidden"; o.v.pause(); o.el.classList.remove("playing"); } return; }
+        if (far) { if (!o.hid) { o.hid = true; o.el.style.visibility = "hidden"; } return; }
         const s = MIN + (1 - MIN) / (1 + (d / A) * (d / A));
         const y = yAt(n) + Math.sin(now / 1500 + i * 1.7) * 5 * s;
         const slope = Math.atan2(yAt(n + .02) - yAt(n - .02), .04 * W) * 180 / Math.PI;
         const edge = Math.min(1, ad / 1.1);
         o.el.style.transform = `translate3d(${(W / 2 + x - o.w / 2).toFixed(1)}px,${(y - o.h / 2).toFixed(1)}px,0) scale(${s.toFixed(4)}) rotateZ(${(slope * .32 * edge).toFixed(2)}deg) rotateY(${(-dir * Math.max(-1, Math.min(1, d / 3)) * 34).toFixed(2)}deg)`;
         o.el.style.zIndex = 100 - Math.round(ad * 10);
-        o.el.style.setProperty("--dim", Math.min(.55, Math.max(0, ad - .5) * .2).toFixed(3));
+        o.dim.style.opacity = Math.min(.55, Math.max(0, ad - .5) * .2).toFixed(3);
         o.el.style.opacity = Math.max(0, Math.min(1, (total / 2 - Math.abs(at)) * 1.6, e * 3)).toFixed(3);
-        const want = !locked && !save && ad < reach ? "play" : "still";
-        if (o.on === "off" || o.on === null) o.el.style.visibility = "";
+        const want = !locked && !save && Math.abs(at) < reach ? "play" : "still";
+        if (o.hid !== false) { o.hid = false; o.el.style.visibility = ""; }
         if (o.on !== want) {
           o.on = want;
           if (want === "play") { load(o.v); o.v.play().then(() => o.el.classList.add("playing")).catch(() => {}); }
@@ -311,7 +314,7 @@
       if (v) { layout(); wake(); }
       else {
         track.style.height = "";
-        items.forEach(o => { o.on = null; o.el.removeAttribute("style"); o.v.pause(); o.el.classList.remove("playing"); });
+        items.forEach(o => { o.on = null; o.hid = null; o.el.removeAttribute("style"); o.dim.removeAttribute("style"); o.v.pause(); o.el.classList.remove("playing"); });
       }
     };
     cards.forEach(c => c.classList.remove("rv"));
@@ -321,6 +324,16 @@
       if (!seen) items.forEach(o => { if (o.on === "play") { o.v.pause(); o.on = null; } });
       wake();
     }).observe(track);
+    if (!save) {   /* get the previews ready, one by one, before the section arrives */
+      const near = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return; near.disconnect();
+        const order = items.slice().sort((a, b) => Math.abs(wrap(a.c)) - Math.abs(wrap(b.c))); let i = 0;
+        const next = () => { const o = order[i++]; if (!o) return; let done = false; const go = () => { if (!done) { done = true; next(); } };
+          o.v.preload = "auto"; o.v.addEventListener("canplay", go, { once: true }); setTimeout(go, 1500); load(o.v); };
+        next(); next();
+      }, { rootMargin: "150% 0px" });
+      near.observe(track);
+    }
     if (!save) {   /* the "show all" grid also plays what is on screen */
       const gio = new IntersectionObserver(es => es.forEach(e => {
         if (on) return; const v = $("video", e.target);
