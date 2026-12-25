@@ -366,7 +366,7 @@ def profile_home(P):
     k = P["key"]
     # the AI videos sit in a stage that site.js turns into the scroll wave (plain grid without JS)
     stage = '<div class="hx-track"><div class="hx-stage">' if k in ("ai", "both") else ""
-    work = (f'<section class="block gut" id="work"><div class="wrap">\n  {stage}{eyebrow_head("Selected work", P["work_title"])}\n  ' + WORK[k]) if P.get("work", True) else ""
+    work = (f'<section class="block gut" id="work"><div class="wrap">\n  {stage}{eyebrow_head("Selected work", P["work_title"]).replace(" data-sb", "") if stage else eyebrow_head("Selected work", P["work_title"])}\n  ' + WORK[k]) if P.get("work", True) else ""
     parts = [
         hero(P), work, statement(P["statement"]),
         STATS if P.get("jobs") else "",
