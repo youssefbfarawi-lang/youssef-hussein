@@ -268,11 +268,14 @@ def faq(P):
 
 def ending(P):
     """Contact card and footer in one: the blue ribbons run to the very end of the page."""
-    soc = "".join(f'<a href="{URL[n]}" {EXT} aria-label="{n}">{SVG[n]}</a>' for n in P["social"])
+    if P["social"] == ["WhatsApp"]:  # the main button already opens WhatsApp, so the footer shows one LinkedIn pill
+        soc = f'<a class="solo" href="{URL["LinkedIn"]}" {EXT}>{SVG["LinkedIn"]}<span>LinkedIn</span></a>'
+    else:
+        soc = "".join(f'<a href="{URL[n]}" {EXT} aria-label="{n}">{SVG[n]}</a>' for n in P["social"])
     return f"""<footer class="cta end rv" style="--ry:40px" aria-label="Contact">
   <canvas aria-hidden="true"></canvas>
   <h2 data-split>{P["closing"]}</h2>
-  <div class="end-meta"><div class="byline"><img src="assets/img/avatar-mini.jpg" alt="" width="28" height="28">Youssef Hussein - {P["role"]}</div><div class="badge"><span class="pulser"></span>Available Now</div></div>
+  <div class="end-meta"><div class="byline"><img src="assets/img/avatar-mini.jpg" alt="" width="28" height="28">Youssef Hussein - {P["role"]}</div></div>
   <div class="rv" style="--rd:.5s;--ry:10px"><a class="gbtn b go" href="{wa(P["wa"])}" {EXT}><span class="halo"></span>Let's Go</a></div>
   <div class="end-foot">
     <p class="legal">© <span data-year>2026</span> Youssef Hussein</p>

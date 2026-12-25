@@ -937,3 +937,5 @@ html[dir="rtl"] .dz-go .arr svg{transform:scaleX(-1)}
   .cta.end::before{background:radial-gradient(310px 210px at 50% 145px,rgba(40,74,236,.95) 0,rgba(40,74,236,.86) 50%,rgba(40,74,236,.4) 80%,transparent 100%),linear-gradient(transparent 55%,rgba(26,52,196,.75) 100%)}
   .end-foot{margin-top:36px}.end-foot .pages{margin-top:26px}
 }
+.end-foot .socials a.solo{display:inline-flex;align-items:center;gap:11px;width:auto;height:50px;padding:0 24px 0 18px;border-radius:999px;font-family:var(--f-sat);font-weight:500;font-size:15.5px;text-decoration:none}
+html[dir="rtl"] .end-foot .socials a.solo{padding:0 18px 0 24px}
