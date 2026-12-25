@@ -224,13 +224,165 @@
     if (!$(".txt", c)) { const t = document.createElement("span"); t.className = "txt"; t.textContent = c.textContent; c.textContent = ""; c.appendChild(t); }
   });
 
+  /* ---------- the wave: videos travel along a drawn curve while the page scrolls ----------
+     They come in small, grow at the crest in the middle, and leave small again, with a
+     double strand turning behind them. Scroll, sideways swipe and a slow drift all move it. */
+  function helix(track, cards, load, save) {
+    const stage = $(".hx-stage", track), section = track.closest("section");
+    /* wide videos are spread between the tall ones */
+    const tall = cards.filter(c => c.classList.contains("v")), wides = cards.filter(c => c.classList.contains("h"));
+    const list = tall.slice();
+    wides.forEach((c, i) => list.splice(Math.round((i + .5) * tall.length / wides.length) + i, 0, c));
+    const items = list.map(el => ({ el, v: $("video", el), wide: el.classList.contains("h"), cap: $(".wk-cap", el), c: 0, on: null }));
+
+    /* the curve, left to right: x, y as shares of the stage */
+    const P = [[-.15, .82], [0, .80], [.07, .798], [.13, .78], [.2, .75], [.25, .70], [.3, .625], [.36, .54], [.42, .468], [.47, .443], [.52, .443],
+      [.57, .455], [.62, .475], [.68, .53], [.74, .578], [.8, .595], [.85, .58], [.9, .535], [.95, .46], [1, .38], [1.15, .2]];
+    const N = 260, LUT = new Float32Array(N + 1);
+    for (let k = 0; k <= N; k++) {
+      const x = -.15 + 1.3 * k / N;
+      let i = 1; while (i < P.length - 2 && P[i + 1][0] < x) i++;
+      const a = P[i - 1], b = P[i], c = P[i + 1], d = P[i + 2] || c, h = c[0] - b[0], t = Math.max(0, Math.min(1, (x - b[0]) / h));
+      const m0 = (c[1] - a[1]) / (c[0] - a[0]) * h, m1 = (d[1] - b[1]) / ((d[0] - b[0]) || 1) * h, t2 = t * t, t3 = t2 * t;
+      LUT[k] = (2 * t3 - 3 * t2 + 1) * b[1] + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * c[1] + (t3 - t2) * m1;
+    }
+    for (let r = 0; r < 6; r++) for (let k = 1; k < N; k++) LUT[k] = (LUT[k - 1] + 2 * LUT[k] + LUT[k + 1]) / 4;
+    const curve = n => { const f = Math.max(0, Math.min(N, (n + .15) / 1.3 * N)), k = Math.min(N - 1, f | 0); return LUT[k] + (LUT[k + 1] - LUT[k]) * (f - k); };
+
+    const cvs = document.createElement("canvas"); cvs.className = "hx-dna"; cvs.setAttribute("aria-hidden", "true");
+    stage.prepend(cvs);
+    const g = cvs.getContext("2d");
+    const all = document.createElement("button"); all.type = "button"; all.className = "hx-all";
+    stage.appendChild(all);
+
+    let W = 0, H = 0, cw = 0, total = 1, mid = .443, amp = 1, small = false, cur = null, drift = 0, seen = false, on = false, hover = false, last = 0, raf = 0;
+    const MIN = .3, A = 1.3;
+    const layout = () => {
+      if (!on) return;
+      W = stage.clientWidth; H = stage.clientHeight; small = W < 761;
+      const ch = small ? Math.min(H * .5, W * .58 * 16 / 9) : Math.min(H * .58, W * (W < 1100 ? .4 : .3) * 16 / 9);
+      cw = ch * 9 / 16; amp = small ? .42 : W < 1100 ? .75 : 1; mid = small ? .555 : .475;
+      let x = 0;
+      items.forEach(o => {
+        const w = o.wide ? (small ? Math.min(W * .84, ch * .95) : ch * 1.02) : cw;
+        o.el.style.width = w + "px"; o.h = o.wide ? w * 9 / 16 : ch; o.w = w;
+        const s = w / cw + (o.wide ? .42 : .3); o.c = x + s / 2; x += s;
+      });
+      total = x; const first = items[0].c; items.forEach(o => o.c -= first);
+      track.style.height = Math.round(H + items.length * H * (small ? .26 : .3)) + "px";
+      const r = Math.min(devicePixelRatio || 1, 2); cvs.width = W * r; cvs.height = H * r; g.setTransform(r, 0, 0, r, 0, 0);
+    };
+    const yAt = n => (mid + (curve(AR ? 1 - n : n) - .443) * amp) * H;
+    const X = d => cw * (MIN * d + (1 - MIN) * A * Math.atan(d / A));
+    const wrap = d => { d %= total; if (d > total / 2) d -= total; if (d < -total / 2) d += total; return d; };
+
+    const strands = phase => {
+      g.clearRect(0, 0, W, H);
+      const R = H * (small ? .06 : .085), step = small ? 9 : 11, k = Math.PI * 2 / (small ? 230 : 330);
+      const grad = g.createLinearGradient(0, 0, W, 0);
+      [[0, "rgba(96,132,255,0)"], [.14, "rgba(120,152,255,.95)"], [.5, "rgba(206,166,255,1)"], [.86, "rgba(120,152,255,.95)"], [1, "rgba(96,132,255,0)"]].forEach(c => grad.addColorStop(c[0], c[1]));
+      const pts = [];
+      for (let x = -step; x <= W + step; x += step) {
+        const y = yAt(x / W), y2 = yAt((x + 4) / W), L = Math.hypot(4, y2 - y), nx = -(y2 - y) / L, ny = 4 / L, a = x * k + phase, s = Math.sin(a) * R;
+        pts.push([x + nx * s, y + ny * s, x - nx * s, y - ny * s, Math.cos(a), x]);
+      }
+      g.lineCap = "round"; g.strokeStyle = grad;
+      g.lineWidth = 1;
+      pts.forEach((p, i) => { if (i % 3) return; g.globalAlpha = .16 + .26 * Math.abs(Math.sin(p[5] * k + phase)); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[2], p[3]); g.stroke(); });
+      [0, 1].forEach(s => {
+        for (let i = 1; i < pts.length; i++) {
+          const p = pts[i - 1], q = pts[i], z = (s ? -1 : 1) * q[4];
+          g.globalAlpha = .52 + .4 * z; g.lineWidth = 2 + z * 1.1;
+          g.beginPath(); g.moveTo(p[s * 2], p[s * 2 + 1]); g.lineTo(q[s * 2], q[s * 2 + 1]); g.stroke();
+        }
+      });
+      g.fillStyle = grad;
+      pts.forEach((p, i) => { if (i % 3) return; [0, 1].forEach(s => { const z = (s ? -1 : 1) * p[4]; g.globalAlpha = .55 + .4 * z; g.beginPath(); g.arc(p[s * 2], p[s * 2 + 1], 2.4 + z * 1.3, 0, 7); g.fill(); }); });
+      g.globalAlpha = 1;
+    };
+
+    const frame = now => {
+      raf = 0; if (!on || !seen) return;
+      const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+      const locked = doc.classList.contains("vbox-lock");
+      const r = track.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - H)));
+      if (!hover && !locked) drift += dt * .07;
+      const goal = p * (total - 1.3) + drift;
+      cur = cur === null ? goal : cur + (goal - cur) * (1 - Math.exp(-dt * 7));
+      const dir = AR ? -1 : 1, reach = small ? 1.7 : 3.1;
+      items.forEach((o, i) => {
+        const d = wrap(o.c - cur), ad = Math.abs(d), x = X(d) * dir, n = .5 + x / W;
+        const far = n < -.2 || n > 1.2 || ad > total / 2 - .6;
+        if (far) { if (o.on !== "off") { o.on = "off"; o.el.style.visibility = "hidden"; o.v.pause(); o.el.classList.remove("playing"); } return; }
+        const s = MIN + (1 - MIN) / (1 + (d / A) * (d / A));
+        const y = yAt(n) + Math.sin(now / 1500 + i * 1.7) * 5 * s;
+        const slope = Math.atan2(yAt(n + .02) - yAt(n - .02), .04 * W) * 180 / Math.PI;
+        const edge = Math.min(1, ad / 1.1);
+        o.el.style.transform = `translate3d(${(W / 2 + x - o.w / 2).toFixed(1)}px,${(y - o.h / 2).toFixed(1)}px,0) scale(${s.toFixed(4)}) rotateZ(${(slope * .32 * edge).toFixed(2)}deg) rotateY(${(-dir * Math.max(-1, Math.min(1, d / 3)) * 34).toFixed(2)}deg)`;
+        o.el.style.zIndex = 100 - Math.round(ad * 10);
+        o.el.style.setProperty("--dim", Math.min(.55, Math.max(0, ad - .5) * .2).toFixed(3));
+        o.cap.style.opacity = Math.max(0, Math.min(1, 1.35 - ad * 2.2)).toFixed(3);
+        const want = !locked && !save && ad < reach ? "play" : "still";
+        if (o.on === "off" || o.on === null) o.el.style.visibility = "";
+        if (o.on !== want) {
+          o.on = want;
+          if (want === "play") { load(o.v); o.v.play().then(() => o.el.classList.add("playing")).catch(() => {}); }
+          else { o.v.pause(); o.el.classList.remove("playing"); }
+        }
+      });
+      strands(cur * 1.5);
+      raf = requestAnimationFrame(frame);
+    };
+    const wake = () => { if (on && seen && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+
+    const set = v => {
+      on = v; section.classList.toggle("hx", v);
+      all.textContent = v ? (AR ? "عرض الكل" : "Show all") : (AR ? "رجوع للموجة" : "Back to the wave");
+      if (v) { layout(); wake(); }
+      else {
+        track.style.height = "";
+        items.forEach(o => { o.on = null; o.el.removeAttribute("style"); o.cap.removeAttribute("style"); o.v.pause(); o.el.classList.remove("playing"); });
+      }
+    };
+    cards.forEach(c => c.classList.remove("rv"));
+    all.addEventListener("click", () => { set(!on); section.scrollIntoView({ behavior: "instant", block: "start" }); });
+    new IntersectionObserver(es => {
+      seen = es[0].isIntersecting;
+      if (!seen) items.forEach(o => { if (o.on === "play") { o.v.pause(); o.on = null; } });
+      wake();
+    }).observe(track);
+    if (!save) {   /* the "show all" grid also plays what is on screen */
+      const gio = new IntersectionObserver(es => es.forEach(e => {
+        if (on) return; const v = $("video", e.target);
+        if (e.isIntersecting) { load(v); v.play().then(() => e.target.classList.add("playing")).catch(() => {}); } else { v.pause(); e.target.classList.remove("playing"); }
+      }), { threshold: .5 });
+      cards.forEach(c => gio.observe(c));
+    }
+    if (matchMedia("(hover:hover)").matches) cards.forEach(c => { c.addEventListener("mouseenter", () => hover = true); c.addEventListener("mouseleave", () => hover = false); });
+    /* keyboard: the focused video comes to the middle */
+    cards.forEach(c => c.addEventListener("focus", () => { if (on && c.matches(":focus-visible") && !doc.classList.contains("vbox-lock")) { const o = items.find(q => q.el === c); drift += wrap(o.c - cur); } }));
+    /* phones: a sideways swipe moves the wave too */
+    let tx = 0, ty = 0, side = null;
+    stage.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; side = null; }, { passive: true });
+    stage.addEventListener("touchmove", e => {
+      if (!on) return; const x = e.touches[0].clientX, dx = x - tx;
+      if (side === null && Math.hypot(dx, e.touches[0].clientY - ty) > 8) side = Math.abs(dx) > Math.abs(e.touches[0].clientY - ty);
+      if (side) { drift -= dx / cw * (AR ? -1 : 1); tx = x; }
+    }, { passive: true });
+    let rw = innerWidth;
+    addEventListener("resize", () => { if (innerWidth !== rw || !small) { rw = innerWidth; layout(); wake(); } });
+    set(true);
+  }
+
   /* ---------- work videos: silent preview in view (larger screens), full player with sound on tap ---------- */
   const vids = $$(".wk.vid");
   if (vids.length) {
     const wide = matchMedia("(min-width: 761px)").matches;
     const save = navigator.connection && navigator.connection.saveData;
     const load = v => { if (!v.src) { v.src = v.dataset.src; } };
-    if (wide && !reduce && !save && "IntersectionObserver" in window) {
+    const track = $(".hx-track");
+    if (track && !reduce) helix(track, vids, load, save);
+    else if (wide && !reduce && !save && "IntersectionObserver" in window) {
       const io = new IntersectionObserver(es => es.forEach(e => {
         const v = e.target.querySelector("video"), card = e.target;
         if (e.isIntersecting) { load(v); v.play().then(() => card.classList.add("playing")).catch(() => {}); }

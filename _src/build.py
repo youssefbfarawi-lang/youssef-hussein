@@ -172,7 +172,7 @@ AI_WORK = [
 def video_grid(items):
     def cell(i, stem, o, title, kind):
         return (f'<button class="wk vid {o} rv" style="--rd:{(i % 4) * 0.06:.2f}s" type="button" data-video="assets/work/{stem}.mp4" data-title="{title}" aria-label="{title}, {kind}">'
-                f'<span class="wk-media"><video muted loop playsinline preload="none" poster="assets/work/{stem}.jpg" data-src="assets/work/{stem}.mp4"></video>'
+                f'<span class="wk-media"><video muted loop playsinline preload="none" poster="assets/work/{stem}.jpg" data-src="assets/work/{stem}.loop.mp4"></video>'
                 f'<span class="wk-play" aria-hidden="true">{PLAY}</span></span>'
                 f'<span class="wk-cap"><b>{title}</b><small>{kind}</small></span></button>')
     hs = [x for x in items if x[1] == "h"]
@@ -349,7 +349,7 @@ print_card = (design_cards[-1]
 design_cards.append(re.sub(r"<svg.*?</svg>", lambda m: IC_PRINT, print_card, count=1, flags=re.S))
 
 WORK = {
-    "ai": (video_grid(AI_WORK) + more("ai", INSTA, "More on Instagram", IC_INSTA)),
+    "ai": (video_grid(AI_WORK) + "</div></div>" + more("ai", INSTA, "More on Instagram", IC_INSTA)),
     "design": (design_grid(DESIGN_WORK) + more("design", BEHANCE, "More on Behance", IC_BE)),
 }
 CARDS = {"ai": ai_cards, "design": design_cards}
@@ -364,7 +364,9 @@ CARDS["both"] = [c for c in ai_cards if "Ad Concepts" not in c] + design_cards
 
 def profile_home(P):
     k = P["key"]
-    work = (f'<section class="block gut" id="work"><div class="wrap">\n  {eyebrow_head("Selected work", P["work_title"])}\n  ' + WORK[k]) if P.get("work", True) else ""
+    # the AI videos sit in a stage that site.js turns into the scroll wave (plain grid without JS)
+    stage = '<div class="hx-track"><div class="hx-stage">' if k in ("ai", "both") else ""
+    work = (f'<section class="block gut" id="work"><div class="wrap">\n  {stage}{eyebrow_head("Selected work", P["work_title"])}\n  ' + WORK[k]) if P.get("work", True) else ""
     parts = [
         hero(P), work, statement(P["statement"]),
         STATS if P.get("jobs") else "",
