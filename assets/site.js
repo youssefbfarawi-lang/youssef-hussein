@@ -311,6 +311,10 @@
     ["word", "Microsoft Word", "Used for document writing and formatting"],
     ["powerpoint", "Microsoft PowerPoint", "Used for presentation design and slideshows"]
   ];
+  const PLATFORMS = {
+    facebook: ["Facebook", "Pages, posts and paid campaigns", "الصفحات والبوستات والحملات الممولة", '<path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.6v-7.5h2.9l.6-3.5h-3.5V7.8c0-.8.5-1.3 1.3-1.3H15z"/>'],
+    instagram: ["Instagram", "Posts, stories, reels and ads", "بوستات وستوريز وريلز وإعلانات", '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r=".6"/>']
+  };
   const APPS_AR = {
     higgsfield: "لفيديوهات الذكاء الاصطناعي وإعلانات UGC وحركات الكاميرا السينمائية",
     flow: "لتوليد لقطات فيديو سينمائية بالذكاء الاصطناعي باستخدام Veo",
@@ -326,15 +330,24 @@
   if (AR) APPS.forEach(a => { if (APPS_AR[a[0]]) a[2] = APPS_AR[a[0]]; });
   const APP_SETS = {
     ai: ["higgsfield", "magnific", "flow", "premiere", "aftereffects"],
-    design: ["photoshop", "illustrator", "indesign", "aftereffects"]
+    design: ["photoshop", "illustrator", "indesign", "aftereffects"],
+    video: ["premiere", "aftereffects", "photoshop"],
+    social: ["facebook", "instagram", "photoshop", "illustrator", "premiere"],
+    media: ["facebook", "instagram", "photoshop", "premiere"]
   };
   $$("[data-ticker]").forEach(box => {
     const track = $(".track", box);
-    const own = APPS.filter(a => (APP_SETS[box.dataset.ticker] || [a[0]]).includes(a[0]));
+    const own = (APP_SETS[box.dataset.ticker] || APPS.map(a => a[0])).map(k => {
+      const p = PLATFORMS[k];
+      return p ? [k, p[0], AR ? p[2] : p[1]] : APPS.find(a => a[0] === k);
+    });
+    const face = (k, n, hidden) => PLATFORMS[k]
+      ? `<span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${hidden ? "" : `role="img" aria-label="${n}"`}>${PLATFORMS[k][3]}</svg></span>`
+      : `<img src="${BASE}img/icon-${k}.png" alt="${hidden ? "" : n}" width="58" height="58" loading="lazy">`;
     /* short lists are repeated so one round is always wider than the strip */
     const list = Array.from({ length: Math.max(1, Math.ceil(9 / own.length)) }, () => own).flat();
     const one = (dup) => list.map(([k, n, d], i) => [k, n, d, dup || i >= own.length]).map(([k, n, d, hidden]) =>
-      `<div class="app" ${hidden ? 'aria-hidden="true"' : 'tabindex="0"'}><img src="${BASE}img/icon-${k}.png" alt="${hidden ? "" : n}" width="58" height="58" loading="lazy"><div class="tip"><strong>${n}</strong><span>${d}</span></div></div>`).join("");
+      `<div class="app" ${hidden ? 'aria-hidden="true"' : 'tabindex="0"'}>${face(k, n, hidden)}<div class="tip"><strong>${n}</strong><span>${d}</span></div></div>`).join("");
     track.innerHTML = one(false) + one(true) + one(true);
     let x = 0, last = performance.now(), speed = 1, target = 1;
     box.addEventListener("mouseenter", () => target = .5);

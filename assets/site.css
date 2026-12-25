@@ -898,3 +898,30 @@ html[dir="rtl"] .dz-go .arr svg{transform:scaleX(-1)}
 .cta.end::before{background:radial-gradient(520px 190px at 50% 125px,rgba(40,74,236,.95) 0,rgba(40,74,236,.86) 45%,rgba(40,74,236,.4) 75%,transparent 100%),linear-gradient(transparent 62%,rgba(26,52,196,.7) 100%)}
 @media (max-width:760px){.cta.end::before{background:radial-gradient(300px 190px at 50% 120px,rgba(40,74,236,.95) 0,rgba(40,74,236,.86) 50%,rgba(40,74,236,.4) 80%,transparent 100%),linear-gradient(transparent 55%,rgba(26,52,196,.75) 100%)}}
 .menu-btn{background:var(--glass);box-shadow:var(--glass-edge)}
+/* ---- program cards: room for the whole tooltip, same dark glass as the rest ---- */
+.ticker{padding-top:150px;margin-top:-50px;pointer-events:none}
+.ticker .app{pointer-events:auto}
+.tip{width:210px;left:-62px;bottom:calc(100% + 10px);padding:11px 13px;border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 50%,rgba(255,255,255,.08)),rgba(22,28,72,.95);box-shadow:var(--glass-edge);color:#fff}
+.tip strong{font-weight:500}
+.tip span{color:rgba(255,255,255,.76)}
+.glyph{display:grid;place-items:center;width:58px;height:58px;border-radius:12px;background:#000;color:#fff;transition:transform .35s var(--spring)}
+.glyph svg{width:32px;height:32px}
+.app:hover .glyph{transform:scale(1.08)}
+@media (max-width:760px){.ticker{padding-top:140px;margin-top:-56px}.glyph{width:48px;height:48px}.glyph svg{width:27px;height:27px}.tip{left:-60px;width:190px}}
+/* ---- service cards: each one carries its own color ---- */
+.svc-sec .card.svc{--c:84,132,255}
+.svc-sec .card.svc:nth-child(2){--c:214,92,255}
+.svc-sec .card.svc:nth-child(3){--c:44,214,150}
+.svc-sec .card.svc:nth-child(4){--c:255,150,72}
+.svc-sec .card.svc.link{background:radial-gradient(120% 90% at 0 0,rgba(var(--c),.26),rgba(var(--c),.07) 48%,transparent 75%),rgba(8,10,26,.42);box-shadow:inset 0 0 0 1px rgba(var(--c),.2)}
+.svc-sec .card.svc.link:hover{box-shadow:inset 0 0 0 1px rgba(var(--c),.5),0 18px 44px rgba(var(--c),.14)}
+.svc-sec .svc .ic{width:54px;height:54px;border-radius:17px;color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,0) 46%),linear-gradient(160deg,rgba(var(--c),.95),rgba(var(--c),.5));box-shadow:var(--glass-edge),0 8px 26px rgba(var(--c),.34)}
+.svc-sec .card.svc:hover .ic{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,0) 50%),linear-gradient(160deg,rgb(var(--c)),rgba(var(--c),.65))}
+.svc-sec .card.svc p{color:rgba(255,255,255,.76)}
+.svc-sec .svc-tags li{color:rgba(255,255,255,.84);background:rgba(var(--c),.1);box-shadow:inset 0 0 0 1px rgba(var(--c),.26)}
+.svc-sec .card.svc .svc-go .arr{background:rgba(var(--c),.28);color:#fff}
+/* ---- tiny page names at the very bottom, for the owner to move between profiles ---- */
+.end-foot .pages{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin-top:14px}
+.end-foot .pages a{padding:3px 0;font-family:var(--f-int);font-weight:300;font-size:10px;line-height:1.4;letter-spacing:.02em;color:rgba(255,255,255,.62);transition:color .3s}
+.end-foot .pages a:hover,.end-foot .pages a:focus-visible{color:#fff}
+@media (max-width:760px){.end-foot .pages{margin-top:0}.end-foot .pages a{padding:6px 0}}

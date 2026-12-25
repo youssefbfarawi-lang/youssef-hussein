@@ -3,6 +3,7 @@ Usage: UNB=/path/to/unbounded-latin-400-normal.woff2 python3 _src/cv_pdf.py"""
 import os, subprocess, tempfile
 from pathlib import Path
 from profiles import PROFILES
+from profiles_more import MORE
 
 ROOT = Path(__file__).resolve().parent.parent
 F = (ROOT / "assets/fonts").as_uri()
@@ -25,6 +26,7 @@ def html(P):
     roomy = len(C["time"]) < 5
     css = CSS.replace("GAP", "10mm" if roomy else "5.2mm").replace("PAD", "7px" if roomy else "2.5px") + ("" if roomy else "main{padding-top:11mm;padding-bottom:6mm}ul{columns:2;column-gap:22px}li{break-inside:avoid}")
     train = " &amp; training" if any(x[0] == "study" for x in C["time"]) else ""
+    exp = f'<section><h3>Experience{train}</h3>' + "".join(f'<div class="t"><span>{w}</span><div><b>{b}</b> · {t}</div></div>' for _, w, b, t in C["time"]) + "</section>" if C["time"] else ""
     find = "".join(f'<p><b>{n}</b><br><a href="https://{LINKS[n]}">{LINKS[n]}</a></p>' for n in P["social"] if n in LINKS)
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Youssef Hussein | {P["role"]}</title><style>
 @font-face{{font-family:Unb;src:url({Path(os.environ["UNB"]).as_uri()})}}@font-face{{font-family:Sat;src:url({F}/satoshi-400.woff2)}}@font-face{{font-family:Sat;font-weight:700;src:url({F}/satoshi-700.woff2)}}{css}</style>
@@ -35,13 +37,13 @@ def html(P):
 <div><h3>Languages</h3>{"".join(f'<div class="l"><b>{a}</b><small>{b}</small></div><div class="b"><i style="width:{w}%"></i></div>' for a, b, w in LANGS)}</div></aside>
 <main><header><h1>Youssef Hussein</h1><div class="role">{P["role"]}</div></header>
 <section><h3>About me</h3><p class="lead">{C["lead"]}</p><p>{C["about"]}</p></section>
-<section><h3>Experience{train}</h3>{"".join(f'<div class="t"><span>{w}</span><div><b>{b}</b> · {t}</div></div>' for _, w, b, t in C["time"])}</section>
+{exp}
 <section><h3>Technical skills</h3><ul>{"".join(f"<li>{x}</li>" for x in C["skills"])}</ul></section>
 <section><h3>Education</h3><p class="lead">Modern University for Technology and Information (MTI)</p><p>Faculty of Mass Communication · New Media · Expected graduation: 2026</p></section>
 <section><h3>Courses</h3><p>{" · ".join(C["courses"])}</p></section></main></html>"""
 
 
-for P in PROFILES.values():
+for P in {**PROFILES, **MORE}.values():
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
         f.write(html(P))
     out = ROOT / "assets" / P["cv"]["file"]

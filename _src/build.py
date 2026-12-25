@@ -1,8 +1,12 @@
 """Builds the site pages from the saved templates in this folder.
 
-Two separate profiles that never link to each other:
+Separate profiles. The only link between them is the tiny row of page names
+at the very bottom (pages_row), which is there for Youssef himself:
   AI ads:          index.html, about.html
   Graphic design:  design.html, design-about.html
+  Video editing:   video-editing.html, video-editing-about.html
+  Social media:    social-media.html, social-media-about.html
+  Media buying:    media-buying.html, media-buying-about.html
 plus their Arabic versions under ar/. The copy of each profile is in profiles.py.
 Run from the repo root:  python3 _src/build.py   (CV PDFs: python3 _src/cv_pdf.py)
 """
@@ -76,6 +80,8 @@ def nav(P, cur):
     at = "" if cur == "home" else home
     items = [("home", home, "Home"), ("work", at + "#work", "Work"), ("services", at + "#services", "Services"),
              ("about", P["about_page"], "About"), ("faq", at + "#faq", "FAQs")]
+    if "work" in P and not P["work"]:
+        items.pop(1)
     links = "\n    ".join(
         f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, h, t in items)
     dot = '<span class="dot-arrow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
@@ -108,12 +114,13 @@ def head(title, desc, path):
     h = re.sub(r'<link rel="canonical"[^>]*>\n<link rel="alternate" hreflang="en"[^>]*>\n<link rel="alternate" hreflang="ar"[^>]*>\n',
                f'<link rel="canonical" href="{SITE}{path}">\n<link rel="alternate" hreflang="en" href="{SITE}{path}">\n'
                f'<link rel="alternate" hreflang="ar" href="{SITE}ar/{path}">\n', h)
+    h = h.replace("family=Inter:wght@400;500", "family=Inter:wght@300;400;500")
     h = re.sub(r'assets/site\.css\?v=\w+', f"assets/site.css?v={ver('assets/site.css')}", h)
     return h
 
 
 def page(P, cur, title, desc, path, main, intro=False):
-    body = (f'<body data-palette="{"about" if cur == "about" else "home"}">\n' + (INTRO if intro else "") + STAGE
+    body = (f'<body data-palette="{P.get("palette") or ("about" if cur == "about" else "home")}">\n' + (INTRO if intro else "") + STAGE
             + nav(P, cur) + "\n" + main + "\n" + cv(P)
             + f'<script src="assets/site.js?v={ver("assets/site.js")}"></script>\n</body>\n</html>\n')
     return (head(title, desc, path) + body).replace(OLD_WA, wa())
@@ -130,6 +137,7 @@ def service_cards(cards, kind):
     """Turn the service cards into WhatsApp links that name the service."""
     out = []
     for c in cards:
+        c = re.sub(r'<span class="kind">.*?</span>', "", c)
         name = re.search(r"<h3>(.*?)</h3>", c).group(1).replace("&amp;", "&")
         c = c.replace("<article ", "<a ", 1).replace("</article>", "</a>")
         c = c.replace('class="card svc', 'class="card svc link', 1)
@@ -209,6 +217,9 @@ FAQ_ITEM = re.search(r'<svg.*?</svg>', FAQ, re.S).group(0)
 URL = {"Instagram": INSTA, "Facebook": "https://www.facebook.com/youssefhusseinai/",
        "LinkedIn": "https://www.linkedin.com/in/youssef-hussein-", "Behance": BEHANCE, "WhatsApp": wa()}
 from profiles import PROFILES  # noqa: E402
+from profiles_more import MORE  # noqa: E402
+PROFILES = {**PROFILES, **MORE}
+ROW = [("./", "AI Ads"), ("design.html", "Design"), ("video-editing.html", "Video Editing"), ("social-media.html", "Social Media"), ("media-buying.html", "Media Buying")]
 
 
 def statement(rows):
@@ -222,13 +233,21 @@ def statement(rows):
 def hero(P):
     h = re.sub(r'<h1 class="title.*?</h1>', f'<h1 class="title rv" style="--rd:.4s">{P["role"]}</h1>', HERO, flags=re.S)
     h = re.sub(r'(<p class="lede"[^>]*>).*?</p>', lambda m: m.group(1) + P["lede"] + "</p>", h, flags=re.S)
+    SECOND = '<a class="obtn" href="#work">See the work</a>' if P.get("work", True) else '<a class="obtn" href="#services">See my services</a>'
     row = (f'<div class="cta-row rv" style="--rd:.8s"><a class="gbtn {P["glow"]}" href="{wa(P["wa"])}" {EXT}><span class="halo"></span>Start a project</a>'
-           f'<a class="obtn" href="#work">See the work</a><button class="obtn" type="button" data-cv aria-haspopup="dialog">My CV</button></div>\n')
+           f'{SECOND}<button class="obtn" type="button" data-cv aria-haspopup="dialog">My CV</button></div>\n')
     h = re.sub(r'<div class="cta-row rv".*?</div>\n', lambda m: row, h, count=1, flags=re.S)
     return h.replace("data-ticker", f'data-ticker="{P["key"]}"')
 
 
+def svc_card(i, tone, icon, title, text, tags):
+    return (f'<article class="card svc {tone} rv" style="--rd:{(i % 3) * 0.08:.2f}s">\n      <div class="svc-top"><span class="ic">{icon}</span></div>\n'
+            f'      <h3>{title}</h3><p>{text}</p>\n      <ul class="svc-tags">' + "".join(f"<li>{t}</li>" for t in tags) + "</ul>\n    </article>")
+
+
 def experience(P):
+    if not P.get("jobs"):
+        return ""
     jobs = "".join(
         f'<div class="job" data-sb><div class="role" data-split>{r}</div><div class="co"><span data-split style="--sd:.15s">{c}</span><small data-split style="--sd:.3s">{d}</small></div></div>'
         for r, c, d in P["jobs"])
@@ -257,6 +276,7 @@ def ending(P):
     <p class="legal">© <span data-year>2026</span> Youssef Hussein</p>
     <div class="socials">{soc}</div>
     {UP}
+    <nav class="pages" aria-label="Pages">{"".join(f'<a href="{h}">{t}</a>' for h, t in ROW)}</nav>
   </div>
 </footer>"""
 
@@ -269,6 +289,8 @@ def cv(P):
     h = re.sub(r'<ul class="cv-list">.*?</ul>', lambda m: '<ul class="cv-list">' + "".join(f"<li>{x}</li>" for x in C["skills"]) + "</ul>", h, flags=re.S)
     h = re.sub(r'<ol class="cv-time">.*?</ol>', lambda m: '<ol class="cv-time">' + "".join(
         f'<li class="cv-ev {k}"><span class="when">{w}</span><div><b>{b}</b><small>{t}</small></div></li>' for k, w, b, t in C["time"]) + "</ol>", h, flags=re.S)
+    if not C["time"]:
+        h = re.sub(r'<section class="cv-sec cv-in"><h3>Experience &amp; training</h3>.*?</section>', "", h, flags=re.S)
     if not any(x[0] == "study" for x in C["time"]):
         h = h.replace("<h3>Experience &amp; training</h3>", "<h3>Experience</h3>")
     h = re.sub(r'<ol class="cv-courses">.*?</ol>', lambda m: '<ol class="cv-courses">' + "".join(f"<li>{x}</li>" for x in C["courses"]) + "</ol>", h, flags=re.S)
@@ -288,7 +310,11 @@ def about(P):
     h = re.sub(r'<p class="sign">.*?</p>', lambda m: f'<p class="sign">{A["sign"]}</p>', h, flags=re.S)
     h = re.sub(r'(<div class="tags" id="about-skills">).*?</div>', lambda m: m.group(1) + "".join(f"<span>{x}</span>" for x in A["tags"]) + "</div>", h, flags=re.S)
     h = re.sub(r'<div class="erows">.*?</div></div>', lambda m: '<div class="erows">' + "".join(
-        f'<div class="erow"><span>{r}</span><span class="c">{c}</span><b>{y}</b></div>' for r, c, y in A["rows"]) + "</div>", h, flags=re.S)
+        f'<div class="erow"><span>{r}</span><span class="c">{c}</span><b>{y}</b></div>' for r, c, y in A.get("rows", [])) + "</div>", h, flags=re.S)
+    if not A.get("rows"):
+        h = re.sub(r'<div class="hr"></div>\s*<div class="erows">.*?</div>(?=\s*</div>\s*</div>\s*</section>)', "", h, flags=re.S)
+        h = h.replace(STATS, "")
+        h = h.replace("introduction to me, my work and my experience.", "introduction to me and how I work.")
     steps = iter(A["steps"])
     h = re.sub(r'(<span class="eyebrow">Step \d+</span>)<h3>.*?</h3><p>.*?</p>',
                lambda m: (lambda st: f'{m.group(1)}<h3>{st[0]}</h3><p>{st[1]}</p>')(next(steps)), h, flags=re.S)
@@ -318,18 +344,20 @@ WORK = {
     "design": (design_grid(DESIGN_WORK) + more("design", BEHANCE, "More on Behance", IC_BE)),
 }
 CARDS = {"ai": ai_cards, "design": design_cards}
+for _k, _P in MORE.items():
+    CARDS[_k] = [svc_card(i, _P["tone"], *x) for i, x in enumerate(_P["services"])]
+WORK["social"] = design_grid([x for x in DESIGN_WORK if x[3].startswith("Social media")]) + "\n</div></section>"
 
 
 def profile_home(P):
     k = P["key"]
-    return "<main>\n" + "\n".join([
-        hero(P),
-        f'<section class="block gut" id="work"><div class="wrap">\n  {eyebrow_head("Selected work", P["work_title"])}\n  ' + WORK[k],
-        statement(P["statement"]),
-        STATS,
+    work = (f'<section class="block gut" id="work"><div class="wrap">\n  {eyebrow_head("Selected work", P["work_title"])}\n  ' + WORK[k]) if P.get("work", True) else ""
+    parts = [
+        hero(P), work, statement(P["statement"]),
+        STATS if P.get("jobs") else "",
         f'<section class="block gut svc-sec" id="services"><div class="wrap">\n  {eyebrow_head("Services", P["svc_title"], "Pick a service and send me a message. I reply on WhatsApp.")}\n  {service_cards(CARDS[k], k)}\n</div></section>',
-        f'<section class="block gut" id="tools"><div class="wrap">\n  {eyebrow_head("Tools", P["tools_title"])}\n  {chips(P["tools"])}\n</div></section>',
-        experience(P), faq(P), ending(P)]) + "\n</main>"
+        experience(P), faq(P), ending(P)]
+    return "<main>\n" + "\n".join(x for x in parts if x) + "\n</main>"
 
 
 AI, DE = PROFILES["ai"], PROFILES["design"]
@@ -340,6 +368,11 @@ PAGES = {
     "design.html": (DE, "home", "Youssef Hussein | Graphic Designer", "Social media design, brand identity, logos and print design by Youssef Hussein.", "design", profile_home(DE), True),
     "design-about.html": (DE, "about", "About Youssef Hussein | Graphic Designer", "Youssef Hussein, graphic designer based in Egypt: profile, experience and how I work.", "design-about", about(DE), False),
 }
+
+for _P in MORE.values():
+    _h, _a = _P["home"], _P["about_page"]
+    PAGES[_h] = (_P, "home", _P["title"], _P["desc"], _h[:-5], profile_home(_P), True)
+    PAGES[_a] = (_P, "about", _P["about_title"], _P["about_desc"], _a[:-5], about(_P), False)
 
 for name, (P, cur, title, desc, path, main, intro) in PAGES.items():
     en = page(P, cur, title, desc, path, main, intro)
