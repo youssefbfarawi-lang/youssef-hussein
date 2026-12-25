@@ -831,3 +831,20 @@ html[dir="rtl"] .dz-go .arr svg{transform:scaleX(-1)}
   .dz-grid .wk:nth-child(n){grid-column:auto}
   .dz-go{opacity:1;transform:none;inset:auto 10px 10px;font-size:13px}
 }
+/* ---- section pages: one container width, one heading style, even spacing ---- */
+.svc-sec .svc-intro{max-width:none;margin:14px 0 0;padding:0}
+.svc-sec .svc-intro p{max-width:560px}
+.svc-sec .svc-grid{max-width:none;margin:34px 0 0;padding:0;gap:14px}
+.svc-sec .svc-grid.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.block .head .h-unb{margin-top:12px}
+.wk-more{margin-top:34px}
+.dz-grid .wk:nth-child(n){grid-column:span 2}
+.dz-grid .wk:nth-child(1),.dz-grid .wk:nth-child(2){grid-column:span 3}
+/* the covers have a thin light edge at the bottom: scale them a little so it is cropped away */
+.wk.dz img{transform:scale(1.03);transform-origin:50% 40%}
+.wk.dz:hover img{transform:scale(1.08)}
+@media (max-width:980px){.svc-sec .svc-grid,.svc-sec .svc-grid.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .svc-sec .svc-grid,.svc-sec .svc-grid.n4{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:26px}
+  .dz-grid .wk:nth-child(n){grid-column:auto}
+}

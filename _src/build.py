@@ -131,7 +131,7 @@ def service_cards(cards, kind):
         c = c.replace("<a class", f'<a href="{wa("Hi Youssef, I am interested in " + name)}" {EXT} class', 1)
         c = c.replace("</ul>", f'</ul>\n      <span class="svc-go">Ask about this <span class="arr">{ARROW}</span></span>', 1)
         out.append(c)
-    return f'<div class="svc-grid">{"".join(out)}</div>'
+    return f'<div class="svc-grid n{len(out)}">{"".join(out)}</div>'
 
 
 def work_grid(kind, items, link, link_label):
@@ -178,6 +178,7 @@ BE_IMG = "https://mir-s3-cdn-cf.behance.net/projects/max_808/"
 DESIGN_WORK = [
     ("https://www.behance.net/gallery/238228505/The-Man-and-Dinosaur", "27d9b8238228505.Y3JvcCwyODc2LDIyNTAsNTYyLDA.png", "The Man and Dinosaur", "Photo manipulation"),
     ("https://www.behance.net/gallery/250263999/Saudi-Real-Estate-Investment-Social-Media-ADS", "37e850250263999.Y3JvcCwzMTg4LDI0OTQsNDAyLDA.png", "Saudi Bonyan", "Social media ads"),
+    ("https://www.behance.net/gallery/231346773/Dawar-sah-ads", "824a51231346773.Y3JvcCwzMTU2LDI0NjksNDM3LDk3Ng.png", "Dawar Sah", "Social media ads"),
     ("https://www.behance.net/gallery/231069359/Trovo-travel-and-tourism-company", "01f2f5231069359.Y3JvcCwxNDgyLDExNTksNjYsNTE.png", "Trovo Travel", "Social media design"),
     ("https://www.behance.net/gallery/236909269/Social-media-designs-for-Advertising-Agency", "1e6f80236909269.Y3JvcCwxNjE2LDEyNjQsMCww.png", "Advertising Agency", "Social media design"),
     ("https://www.behance.net/gallery/231743729/BAKESTAR-Bakery-social-media-design", "cfe476231743729.Y3JvcCwxNjE2LDEyNjQsMCww.png", "BAKESTAR Bakery", "Social media design"),
@@ -239,7 +240,7 @@ ai_main = "<main>\n" + "\n".join([
     f'<section class="block gut" id="work"><div class="wrap">\n  {eyebrow_head("Selected work", "Recent AI ads")}\n  '
     + video_grid(AI_WORK)
     + f'\n  <div class="wk-more rv"><a class="more-btn ai" href="{INSTA}" {EXT}><span class="mb-ic"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="40"/><rect x="32" y="32" width="192" height="192" rx="48"/><circle cx="180" cy="76" r="6" fill="currentColor"/></svg></span><span class="mb-t">More on Instagram</span><span class="arr">{ARROW}</span></a></div>\n</div></section>',
-    f'<section class="services" id="services">\n  {eyebrow_head("Services", "What I can make for you", "Pick a service and send me a message. I reply on WhatsApp.")}\n  {service_cards(ai_cards, "ai")}\n</section>',
+    f'<section class="block gut svc-sec" id="services"><div class="wrap">\n  {eyebrow_head("Services", "What I can make for you", "Pick a service and send me a message. I reply on WhatsApp.")}\n  {service_cards(ai_cards, "ai")}\n</div></section>',
     f'<section class="block gut" id="tools"><div class="wrap">\n  <h2 class="h-sec" data-split data-sb>AI tools I use</h2>\n  '
     + chips(["Higgsfield", "Magnific", "Google Flow", "Nano Banana Pro", "Seedance 2.0", "Kling", "Seedream", "Midjourney", "Adobe Premiere Pro"]) + "\n</div></section>",
     CTA, FOOTER]) + "\n</main>"
@@ -258,7 +259,7 @@ design_main = "<main>\n" + "\n".join([
     f'<section class="block gut" id="work"><div class="wrap">\n  {eyebrow_head("Selected work", "Recent design work")}\n  '
     + design_grid(DESIGN_WORK)
     + f'\n  <div class="wk-more rv"><a class="more-btn design" href="{BEHANCE}" {EXT}><span class="mb-ic"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M160 80h56M24 72h68a32 32 0 0 1 0 64H24zM24 136h80a32 32 0 0 1 0 64H24zM152 160h80a40 40 0 1 0-12 28.6"/></svg></span><span class="mb-t">More on Behance</span><span class="arr">{ARROW}</span></a></div>\n</div></section>',
-    f'<section class="services" id="services">\n  {eyebrow_head("Services", "What I can design for you", "Pick a service and send me a message. I reply on WhatsApp.")}\n  {service_cards(design_cards, "design")}\n</section>',
+    f'<section class="block gut svc-sec" id="services"><div class="wrap">\n  {eyebrow_head("Services", "What I can design for you", "Pick a service and send me a message. I reply on WhatsApp.")}\n  {service_cards(design_cards, "design")}\n</div></section>',
     f'<section class="block gut" id="tools"><div class="wrap">\n  <h2 class="h-sec" data-split data-sb>Design tools I use</h2>\n  '
     + chips(["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe After Effects"]) + "\n</div></section>",
     CTA, FOOTER]) + "\n</main>"
