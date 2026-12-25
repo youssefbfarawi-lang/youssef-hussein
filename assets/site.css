@@ -925,3 +925,5 @@ html[dir="rtl"] .dz-go .arr svg{transform:scaleX(-1)}
 .end-foot .pages a{padding:3px 0;font-family:var(--f-int);font-weight:300;font-size:10px;line-height:1.4;letter-spacing:.02em;color:rgba(255,255,255,.62);transition:color .3s}
 .end-foot .pages a:hover,.end-foot .pages a:focus-visible{color:#fff}
 @media (max-width:760px){.end-foot .pages{margin-top:0}.end-foot .pages a{padding:6px 0}}
+.svc-sec .card.svc:nth-child(5){--c:255,96,140}
+.svc-sec .card.svc:nth-child(6){--c:52,190,240}

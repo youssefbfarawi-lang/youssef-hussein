@@ -4,6 +4,7 @@ import os, subprocess, tempfile
 from pathlib import Path
 from profiles import PROFILES
 from profiles_more import MORE
+from profile_both import BOTH
 
 ROOT = Path(__file__).resolve().parent.parent
 F = (ROOT / "assets/fonts").as_uri()
@@ -23,7 +24,7 @@ main{padding:13mm 12mm 10mm 11mm;display:flex;flex-direction:column;gap:GAP}.rol
 
 def html(P):
     C = P["cv"]
-    roomy = len(C["time"]) < 5
+    roomy = len(C["time"]) + len(C["skills"]) < 12
     css = CSS.replace("GAP", "10mm" if roomy else "5.2mm").replace("PAD", "7px" if roomy else "2.5px") + ("" if roomy else "main{padding-top:11mm;padding-bottom:6mm}ul{columns:2;column-gap:22px}li{break-inside:avoid}")
     train = " &amp; training" if any(x[0] == "study" for x in C["time"]) else ""
     exp = f'<section><h3>Experience{train}</h3>' + "".join(f'<div class="t"><span>{w}</span><div><b>{b}</b> · {t}</div></div>' for _, w, b, t in C["time"]) + "</section>" if C["time"] else ""
@@ -43,7 +44,7 @@ def html(P):
 <section><h3>Courses</h3><p>{" · ".join(C["courses"])}</p></section></main></html>"""
 
 
-for P in {**PROFILES, **MORE}.values():
+for P in {**PROFILES, **MORE, **BOTH}.values():
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
         f.write(html(P))
     out = ROOT / "assets" / P["cv"]["file"]

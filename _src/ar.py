@@ -549,3 +549,37 @@ WA_T.update({
  "Hi Youssef, I need help with my social media pages": "أهلًا يوسف، أحتاج مساعدة في صفحات السوشيال ميديا",
  "Hi Youssef, I want to run ads for my business": "أهلًا يوسف، أريد تشغيل إعلانات لنشاطي",
 })
+
+# ---------- combined profile ----------
+_B, _BA = "AI Ads Creator &amp; Graphic Designer", "صانع إعلانات بالذكاء الاصطناعي ومصمم جرافيك"
+T.update({
+ _B: _BA, "AI + Design": "الإعلانات والتصميم", f"Youssef Hussein - {_B}": f"يوسف حسين - {_BA}",
+ f"Youssef Hussein | {_B}": f"يوسف حسين | {_BA}", f"About Youssef Hussein | {_B}": f"عن يوسف حسين | {_BA}",
+ "I make AI video ads and design the posts, logos and identity around them.": "أصنع إعلانات فيديو بالذكاء الاصطناعي، وأصمم البوستات والشعارات والهوية التي تكمّلها.",
+ "Let’s build your next campaign": "لنبنِ حملتك القادمة",
+ "Can you handle the ads and the design together?": "هل يمكنك تنفيذ الإعلانات والتصميم معًا؟",
+ "Yes. I can make the video ads, the product images, the posts and the brand identity as one package. You can also ask for only one of them.": "نعم. أستطيع تنفيذ إعلانات الفيديو وصور المنتجات والبوستات والهوية البصرية كباقة واحدة، ويمكنك أيضًا أن تطلب واحدة منها فقط.",
+ "Clear photos of your product, your logo if you have one, and a short brief: what you sell, who buys it, where the work will be used, and any references you like.": "صور واضحة لمنتجك، وشعارك إن وُجد، ونبذة قصيرة: ماذا تبيع، ومن يشتري، وأين سيُستخدم العمل، وأي أمثلة تعجبك.",
+ "How long does a project take?": "كم يستغرق المشروع؟",
+ "It depends on the number of ads and designs, and the revision rounds. We agree on the delivery date before I start.": "يعتمد ذلك على عدد الإعلانات والتصميمات وجولات التعديل. ونتفق على موعد التسليم قبل أن أبدأ.",
+ "Let’s give your brand ads and design that belong together.": "لنصنع لعلامتك إعلانات وتصميمات تكمّل بعضها.",
+ "I start with your product, your customers and your brand: the logo, the colors, past designs and where the work will be used.": "أبدأ بمنتجك وعملائك وعلامتك التجارية: الشعار والألوان والتصميمات السابقة وأين سيُستخدم العمل.",
+ "Concept &amp; Direction": "الفكرة والاتجاه",
+ "I set one idea and one look for everything. You see the storyboard for the ad and the direction for the design before I go into details.": "أحدد فكرة واحدة وشكلًا واحدًا لكل شيء. وترى الستوري بورد الخاص بالإعلان واتجاه التصميم قبل أن أدخل في التفاصيل.",
+ "AI Production &amp; Design": "الإنتاج بالذكاء الاصطناعي والتصميم",
+ "I generate and animate the ad from your real product photos, and design the posts or identity in the same style.": "أولّد الإعلان وأحرّكه من صور منتجك الحقيقية، وأصمم البوستات أو الهوية بنفس الأسلوب.",
+ "I apply your notes, then deliver the final files in the sizes you need, ready to post, run or print.": "أطبّق ملاحظاتك، ثم أسلّم الملفات النهائية بالمقاسات التي تحتاجها، جاهزة للنشر أو الإعلان أو الطباعة.",
+ f"{_B}, based in Egypt.": f"{_BA}، مقيم في مصر.",
+ "AI video ads, product images, social media design and branding": "إعلانات فيديو وصور منتجات بالذكاء الاصطناعي، وتصميم سوشيال ميديا وهويات بصرية",
+ "I am an AI ads creator and graphic designer, working in both fields today. With AI, I produce video ads, UGC-style ads and product photography, from concept and storyboard to the final edit with sound. In design, I create social media content, brand identities, logos and print. Doing both means the ads and the designs of a brand share the same look and message. I deliver on time and keep every product accurate to the real thing.":
+   "صانع إعلانات بالذكاء الاصطناعي ومصمم جرافيك، أعمل في المجالين معًا. بالذكاء الاصطناعي أنتج إعلانات فيديو وإعلانات بأسلوب UGC وصور منتجات، من الفكرة والستوري بورد حتى المونتاج النهائي بالصوت. وفي التصميم أصنع محتوى السوشيال ميديا والهويات البصرية والشعارات والمطبوعات. العمل في المجالين يجعل إعلانات العلامة التجارية وتصميماتها بنفس الشكل والرسالة. ألتزم بالمواعيد وأحافظ على كل منتج مطابقًا للحقيقة.",
+})
+A.update({
+ "AI video ads, AI product photography, social media design and brand identity by Youssef Hussein.": "إعلانات فيديو وتصوير منتجات بالذكاء الاصطناعي، وتصميم سوشيال ميديا وهويات بصرية من يوسف حسين.",
+})
+WA_T["Hi Youssef, I need AI ads and design for my brand"] = "أهلًا يوسف، أحتاج إعلانات بالذكاء الاصطناعي وتصميمات لعلامتي التجارية"
+RAW += [
+ ('Youssef Hussein, <span class="soft">AI Ads &amp; Design</span>', 'يوسف حسين، <span class="soft">إعلانات وتصميم</span>'),
+ ("<b>I make AI ads and I design brands.</b><br>With AI, I turn product photos into <b>video ads</b>, <b>UGC-style ads</b> and <b>product images</b>. As a graphic designer, I create <b>social media posts</b>, <b>logos</b>, <b>brand identities</b> and <b>print</b>.<br>I do both every day, and each one helps the other: the design keeps the ads true to your brand, and the ads give your designs movement.",
+  "<b>أصنع إعلانات بالذكاء الاصطناعي وأصمم للعلامات التجارية.</b><br>بالذكاء الاصطناعي أحوّل صور المنتجات إلى <b>إعلانات فيديو</b> و<b>إعلانات بأسلوب UGC</b> و<b>صور منتجات</b>. وكمصمم جرافيك أصنع <b>بوستات السوشيال ميديا</b> و<b>الشعارات</b> و<b>الهويات البصرية</b> و<b>المطبوعات</b>.<br>أعمل في الاثنين كل يوم، وكل واحد يخدم الآخر: التصميم يحافظ على هوية علامتك في الإعلانات، والإعلانات تعطي تصميماتك حركة."),
+]

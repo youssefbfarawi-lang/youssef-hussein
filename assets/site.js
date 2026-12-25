@@ -331,6 +331,7 @@
   const APP_SETS = {
     ai: ["higgsfield", "magnific", "flow", "premiere", "aftereffects"],
     design: ["photoshop", "illustrator", "indesign", "aftereffects"],
+    both: ["higgsfield", "photoshop", "magnific", "illustrator", "flow", "indesign", "premiere", "aftereffects"],
     video: ["premiere", "aftereffects", "photoshop"],
     social: ["facebook", "instagram", "photoshop", "illustrator", "premiere"],
     media: ["facebook", "instagram", "photoshop", "premiere"]

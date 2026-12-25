@@ -4,6 +4,7 @@ Separate profiles. The only link between them is the tiny row of page names
 at the very bottom (pages_row), which is there for Youssef himself:
   AI ads:          index.html, about.html
   Graphic design:  design.html, design-about.html
+  Both together:   ai-design.html, ai-design-about.html
   Video editing:   video-editing.html, video-editing-about.html
   Social media:    social-media.html, social-media-about.html
   Media buying:    media-buying.html, media-buying-about.html
@@ -218,8 +219,9 @@ URL = {"Instagram": INSTA, "Facebook": "https://www.facebook.com/youssefhusseina
        "LinkedIn": "https://www.linkedin.com/in/youssef-hussein-", "Behance": BEHANCE, "WhatsApp": wa()}
 from profiles import PROFILES  # noqa: E402
 from profiles_more import MORE  # noqa: E402
-PROFILES = {**PROFILES, **MORE}
-ROW = [("./", "AI Ads"), ("design.html", "Design"), ("video-editing.html", "Video Editing"), ("social-media.html", "Social Media"), ("media-buying.html", "Media Buying")]
+from profile_both import BOTH  # noqa: E402
+PROFILES = {**PROFILES, **MORE, **BOTH}
+ROW = [("./", "AI Ads"), ("design.html", "Design"), ("ai-design.html", "AI + Design"), ("video-editing.html", "Video Editing"), ("social-media.html", "Social Media"), ("media-buying.html", "Media Buying")]
 
 
 def statement(rows):
@@ -348,6 +350,10 @@ for _k, _P in MORE.items():
     CARDS[_k] = [svc_card(i, _P["tone"], *x) for i, x in enumerate(_P["services"])]
 WORK["social"] = design_grid([x for x in DESIGN_WORK if x[3].startswith("Social media")]) + "\n</div></section>"
 
+# the combined profile shows the work and the services of both jobs
+WORK["both"] = (WORK["ai"] + f'\n<section class="block gut" id="design-work"><div class="wrap">\n  {eyebrow_head("Selected work", "Recent design work")}\n  ' + WORK["design"])
+CARDS["both"] = [c for c in ai_cards if "Ad Concepts" not in c] + design_cards
+
 
 def profile_home(P):
     k = P["key"]
@@ -369,7 +375,7 @@ PAGES = {
     "design-about.html": (DE, "about", "About Youssef Hussein | Graphic Designer", "Youssef Hussein, graphic designer based in Egypt: profile, experience and how I work.", "design-about", about(DE), False),
 }
 
-for _P in MORE.values():
+for _P in [*MORE.values(), *BOTH.values()]:
     _h, _a = _P["home"], _P["about_page"]
     PAGES[_h] = (_P, "home", _P["title"], _P["desc"], _h[:-5], profile_home(_P), True)
     PAGES[_a] = (_P, "about", _P["about_title"], _P["about_desc"], _a[:-5], about(_P), False)
