@@ -152,8 +152,6 @@ PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><pat
 
 # AI work: (file stem, orientation, product, type)
 AI_WORK = [
-    ("ai-skincare", "h", "Luxury skincare", "AI video ad"),
-    ("ai-earbuds", "h", "Wireless earbuds", "AI video ad"),
     ("ai-perfume", "v", "Arabian perfume", "AI video ad"),
     ("ai-ugc-cream", "v", "Skin cream", "AI UGC ad"),
     ("ai-soda", "v", "Soda drink", "AI video ad"),
@@ -173,13 +171,12 @@ def video_grid(items):
     def cell(i, stem, o, title, kind):
         return (f'<button class="wk vid {o} rv" style="--rd:{(i % 4) * 0.06:.2f}s" type="button" data-video="assets/work/{stem}.mp4" data-title="{title}" aria-label="{title}, {kind}">'
                 f'<span class="wk-media"><video muted loop playsinline preload="none" poster="assets/work/{stem}.jpg" data-src="assets/work/{stem}.loop.mp4"></video>'
-                f'<span class="wk-play" aria-hidden="true">{PLAY}</span></span>'
-                f'<span class="wk-cap"><b>{title}</b><small>{kind}</small></span></button>')
+                f'<span class="wk-play" aria-hidden="true">{PLAY}</span></span></button>')
     hs = [x for x in items if x[1] == "h"]
     vs = [x for x in items if x[1] == "v"]
     h = "".join(cell(i, *x) for i, x in enumerate(hs))
     v = "".join(cell(i, *x) for i, x in enumerate(vs))
-    return f'<div class="wk-videos"><div class="wk-row-h">{h}</div><div class="wk-row-v">{v}</div></div>'
+    return f'<div class="wk-videos">{f'<div class="wk-row-h">{h}</div>' if h else ""}<div class="wk-row-v">{v}</div></div>'
 
 
 # Design work: (Behance project URL, cover file on Behance's image server, title, kind)

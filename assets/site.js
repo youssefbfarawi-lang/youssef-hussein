@@ -225,15 +225,12 @@
   });
 
   /* ---------- the wave: videos travel along a drawn curve while the page scrolls ----------
-     They come in small, grow at the crest in the middle, and leave small again, with a
-     double strand turning behind them. Scroll, sideways swipe and a slow drift all move it. */
+     They come in small, grow at the crest in the middle, and leave small again.
+     The first time the section shows, they ride in one after another along the same curve.
+     Scroll, sideways swipe and a slow drift all move it. */
   function helix(track, cards, load, save) {
     const stage = $(".hx-stage", track), section = track.closest("section");
-    /* wide videos are spread between the tall ones */
-    const tall = cards.filter(c => c.classList.contains("v")), wides = cards.filter(c => c.classList.contains("h"));
-    const list = tall.slice();
-    wides.forEach((c, i) => list.splice(Math.round((i + .5) * tall.length / wides.length) + i, 0, c));
-    const items = list.map(el => ({ el, v: $("video", el), wide: el.classList.contains("h"), cap: $(".wk-cap", el), c: 0, on: null }));
+    const items = cards.map(el => ({ el, v: $("video", el), c: 0, on: null }));
 
     /* the curve, left to right: x, y as shares of the stage */
     const P = [[-.15, .82], [0, .80], [.07, .798], [.13, .78], [.2, .75], [.25, .70], [.3, .625], [.36, .54], [.42, .468], [.47, .443], [.52, .443],
@@ -249,57 +246,26 @@
     for (let r = 0; r < 6; r++) for (let k = 1; k < N; k++) LUT[k] = (LUT[k - 1] + 2 * LUT[k] + LUT[k + 1]) / 4;
     const curve = n => { const f = Math.max(0, Math.min(N, (n + .15) / 1.3 * N)), k = Math.min(N - 1, f | 0); return LUT[k] + (LUT[k + 1] - LUT[k]) * (f - k); };
 
-    const cvs = document.createElement("canvas"); cvs.className = "hx-dna"; cvs.setAttribute("aria-hidden", "true");
-    stage.prepend(cvs);
-    const g = cvs.getContext("2d");
     const all = document.createElement("button"); all.type = "button"; all.className = "hx-all";
     stage.appendChild(all);
 
     let W = 0, H = 0, cw = 0, total = 1, mid = .443, amp = 1, small = false, cur = null, drift = 0, seen = false, on = false, hover = false, last = 0, raf = 0;
-    const MIN = .3, A = 1.3;
+    const MIN = .34, A = 1.3;
+    let born = 0;   /* seconds since the entrance began, 0 = not yet */
+    const out = t => 1 - Math.pow(1 - t, 4);
     const layout = () => {
       if (!on) return;
       W = stage.clientWidth; H = stage.clientHeight; small = W < 761;
-      const ch = small ? Math.min(H * .5, W * .58 * 16 / 9) : Math.min(H * .58, W * (W < 1100 ? .4 : .3) * 16 / 9);
-      cw = ch * 9 / 16; amp = small ? .42 : W < 1100 ? .75 : 1; mid = small ? .555 : .475;
+      const ch = small ? Math.min(H * .56, W * .62 * 16 / 9) : Math.min(H * .64, W * (W < 1100 ? .4 : .3) * 16 / 9);
+      cw = ch * 9 / 16; amp = small ? .42 : W < 1100 ? .75 : 1; mid = small ? .56 : .5;
       let x = 0;
-      items.forEach(o => {
-        const w = o.wide ? (small ? Math.min(W * .84, ch * .95) : ch * 1.02) : cw;
-        o.el.style.width = w + "px"; o.h = o.wide ? w * 9 / 16 : ch; o.w = w;
-        const s = w / cw + (o.wide ? .42 : .3); o.c = x + s / 2; x += s;
-      });
-      total = x; const first = items[0].c; items.forEach(o => o.c -= first);
+      items.forEach(o => { o.w = cw; o.h = ch; o.el.style.width = cw + "px"; o.c = x; x += 1.27; });
+      total = x;
       track.style.height = Math.round(H + items.length * H * (small ? .26 : .3)) + "px";
-      const r = Math.min(devicePixelRatio || 1, 2); cvs.width = W * r; cvs.height = H * r; g.setTransform(r, 0, 0, r, 0, 0);
     };
     const yAt = n => (mid + (curve(AR ? 1 - n : n) - .443) * amp) * H;
     const X = d => cw * (MIN * d + (1 - MIN) * A * Math.atan(d / A));
     const wrap = d => { d %= total; if (d > total / 2) d -= total; if (d < -total / 2) d += total; return d; };
-
-    const strands = phase => {
-      g.clearRect(0, 0, W, H);
-      const R = H * (small ? .06 : .085), step = small ? 9 : 11, k = Math.PI * 2 / (small ? 230 : 330);
-      const grad = g.createLinearGradient(0, 0, W, 0);
-      [[0, "rgba(96,132,255,0)"], [.14, "rgba(120,152,255,.95)"], [.5, "rgba(206,166,255,1)"], [.86, "rgba(120,152,255,.95)"], [1, "rgba(96,132,255,0)"]].forEach(c => grad.addColorStop(c[0], c[1]));
-      const pts = [];
-      for (let x = -step; x <= W + step; x += step) {
-        const y = yAt(x / W), y2 = yAt((x + 4) / W), L = Math.hypot(4, y2 - y), nx = -(y2 - y) / L, ny = 4 / L, a = x * k + phase, s = Math.sin(a) * R;
-        pts.push([x + nx * s, y + ny * s, x - nx * s, y - ny * s, Math.cos(a), x]);
-      }
-      g.lineCap = "round"; g.strokeStyle = grad;
-      g.lineWidth = 1;
-      pts.forEach((p, i) => { if (i % 3) return; g.globalAlpha = .16 + .26 * Math.abs(Math.sin(p[5] * k + phase)); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[2], p[3]); g.stroke(); });
-      [0, 1].forEach(s => {
-        for (let i = 1; i < pts.length; i++) {
-          const p = pts[i - 1], q = pts[i], z = (s ? -1 : 1) * q[4];
-          g.globalAlpha = .52 + .4 * z; g.lineWidth = 2 + z * 1.1;
-          g.beginPath(); g.moveTo(p[s * 2], p[s * 2 + 1]); g.lineTo(q[s * 2], q[s * 2 + 1]); g.stroke();
-        }
-      });
-      g.fillStyle = grad;
-      pts.forEach((p, i) => { if (i % 3) return; [0, 1].forEach(s => { const z = (s ? -1 : 1) * p[4]; g.globalAlpha = .55 + .4 * z; g.beginPath(); g.arc(p[s * 2], p[s * 2 + 1], 2.4 + z * 1.3, 0, 7); g.fill(); }); });
-      g.globalAlpha = 1;
-    };
 
     const frame = now => {
       raf = 0; if (!on || !seen) return;
@@ -307,12 +273,17 @@
       const locked = doc.classList.contains("vbox-lock");
       const r = track.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - H)));
       if (!hover && !locked) drift += dt * .07;
-      const goal = p * (total - 1.3) + drift;
+      if (r.top < H * .45) born += dt;
+      /* each video lingers a little at the crest before the next one takes over */
+      const q = (p * (total - 1.27) + drift) / 1.27, goal = (q - (small ? .9 : .6) * Math.sin(q * Math.PI * 2) / (Math.PI * 2)) * 1.27;
       cur = cur === null ? goal : cur + (goal - cur) * (1 - Math.exp(-dt * 7));
       const dir = AR ? -1 : 1, reach = small ? 1.7 : 3.1;
       items.forEach((o, i) => {
-        const d = wrap(o.c - cur), ad = Math.abs(d), x = X(d) * dir, n = .5 + x / W;
-        const far = n < -.2 || n > 1.2 || ad > total / 2 - .6;
+        const at = wrap(o.c - cur);
+        /* entrance: every card starts beyond the far end and slides along the curve to its place, the leading one first */
+        const e = reduce || born > 4 ? 1 : out(Math.max(0, Math.min(1, (born - .1 - (at / total + .5) * 1.1) / 1.7)));
+        const d = at + (1 - e) * (total / 2 + 3 - at * .35), ad = Math.abs(d), x = X(d) * dir, n = .5 + x / W;
+        const far = n < -.2 || n > 1.2 || e === 0;
         if (far) { if (o.on !== "off") { o.on = "off"; o.el.style.visibility = "hidden"; o.v.pause(); o.el.classList.remove("playing"); } return; }
         const s = MIN + (1 - MIN) / (1 + (d / A) * (d / A));
         const y = yAt(n) + Math.sin(now / 1500 + i * 1.7) * 5 * s;
@@ -321,7 +292,7 @@
         o.el.style.transform = `translate3d(${(W / 2 + x - o.w / 2).toFixed(1)}px,${(y - o.h / 2).toFixed(1)}px,0) scale(${s.toFixed(4)}) rotateZ(${(slope * .32 * edge).toFixed(2)}deg) rotateY(${(-dir * Math.max(-1, Math.min(1, d / 3)) * 34).toFixed(2)}deg)`;
         o.el.style.zIndex = 100 - Math.round(ad * 10);
         o.el.style.setProperty("--dim", Math.min(.55, Math.max(0, ad - .5) * .2).toFixed(3));
-        o.cap.style.opacity = Math.max(0, Math.min(1, 1.35 - ad * 2.2)).toFixed(3);
+        o.el.style.opacity = Math.max(0, Math.min(1, (total / 2 - Math.abs(at)) * 1.6, e * 3)).toFixed(3);
         const want = !locked && !save && ad < reach ? "play" : "still";
         if (o.on === "off" || o.on === null) o.el.style.visibility = "";
         if (o.on !== want) {
@@ -330,7 +301,6 @@
           else { o.v.pause(); o.el.classList.remove("playing"); }
         }
       });
-      strands(cur * 1.5);
       raf = requestAnimationFrame(frame);
     };
     const wake = () => { if (on && seen && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
@@ -341,7 +311,7 @@
       if (v) { layout(); wake(); }
       else {
         track.style.height = "";
-        items.forEach(o => { o.on = null; o.el.removeAttribute("style"); o.cap.removeAttribute("style"); o.v.pause(); o.el.classList.remove("playing"); });
+        items.forEach(o => { o.on = null; o.el.removeAttribute("style"); o.v.pause(); o.el.classList.remove("playing"); });
       }
     };
     cards.forEach(c => c.classList.remove("rv"));
@@ -392,15 +362,15 @@
     }
     const box = document.createElement("div");
     box.className = "vbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
-    box.innerHTML = `<button class="vbox-x" type="button" aria-label="${AR ? "إغلاق الفيديو" : "Close video"}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="vbox-in"><video controls playsinline></video><p class="vbox-cap"></p></div>`;
+    box.innerHTML = `<button class="vbox-x" type="button" aria-label="${AR ? "إغلاق الفيديو" : "Close video"}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="vbox-in"><video controls playsinline></video></div>`;
     document.body.appendChild(box);
-    const bv = box.querySelector("video"), cap = box.querySelector(".vbox-cap"), x = box.querySelector(".vbox-x");
+    const bv = box.querySelector("video"), x = box.querySelector(".vbox-x");
     let last = null;
     const close = () => { box.classList.remove("open"); doc.classList.remove("vbox-lock"); bv.pause(); bv.removeAttribute("src"); bv.load(); if (last) last.focus(); };
     vids.forEach(c => c.addEventListener("click", () => {
       last = c;
       vids.forEach(o => { const v = o.querySelector("video"); if (!v.paused) v.pause(); o.classList.remove("playing"); });
-      bv.src = c.dataset.video; bv.muted = false; cap.textContent = c.dataset.title || "";
+      bv.src = c.dataset.video; bv.muted = false; 
       box.setAttribute("aria-label", c.dataset.title || "");
       box.classList.add("open"); doc.classList.add("vbox-lock");
       bv.play().catch(() => {}); x.focus();
