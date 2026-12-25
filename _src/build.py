@@ -311,8 +311,9 @@ def about(P):
     h = ABOUT_MAIN[: ABOUT_MAIN.index('<section class="cta rv"')]
     h = h.replace("Your AI Ads Creator", A["your"])
     h = h.replace("AI Ads Creator &amp; Graphic Designer, based in Egypt.", P["role"] + ", based in Egypt.")
-    h = re.sub(r'<div class="srow">.*?</div>', lambda m: '<div class="srow">' + "<i></i>".join(
-        f'<a href="{URL[n]}" {EXT} aria-label="{n}">{SVG[n]}</a>' for n in P["social"]) + "</div>", h, flags=re.S)
+    # no WhatsApp icon here: the "Connect with me" button right below already opens WhatsApp
+    icons = "<i></i>".join(f'<a href="{URL[n]}" {EXT} aria-label="{n}">{SVG[n]}</a>' for n in P["social"] if n != "WhatsApp")
+    h = re.sub(r'\s*<div class="srow">.*?</div>', lambda m: f'<div class="srow">{icons}</div>' if icons else "", h, flags=re.S)
     h = re.sub(r'<p class="bio">.*?</p>', lambda m: f'<p class="bio">{A["bio"]}</p>', h, flags=re.S)
     h = re.sub(r'<p class="sign">.*?</p>', lambda m: f'<p class="sign">{A["sign"]}</p>', h, flags=re.S)
     h = re.sub(r'(<div class="tags" id="about-skills">).*?</div>', lambda m: m.group(1) + "".join(f"<span>{x}</span>" for x in A["tags"]) + "</div>", h, flags=re.S)
