@@ -194,13 +194,14 @@ DESIGN_WORK = [
 
 
 def design_grid(items):
+    """Slim panels side by side; one is open at a time (site.js opens them on hover, tap and by itself)."""
     cells = "".join(
-        f'<a class="wk dz rv" style="--rd:{(i % 3) * 0.06:.2f}s" href="{u}" {EXT}>'
-        f'<span class="wk-media"><img src="{BE_IMG}{img}" alt="{t}" width="808" height="632" loading="lazy" decoding="async">'
-        f'<span class="dz-go"><span>View on Behance</span><span class="arr">{ARROW}</span></span></span>'
-        f'<span class="wk-cap"><b>{t}</b><small>{k}</small></span></a>'
+        f'<a class="dzp{" open" if i == 0 else ""}" style="--i:{i}" href="{u}" {EXT} aria-label="{t}, {k}">'
+        f'<img src="{BE_IMG}{img}" alt="" width="808" height="632" loading="lazy" decoding="async">'
+        f'<span class="dzp-side" aria-hidden="true">{t}</span>'
+        f'<span class="dzp-info" aria-hidden="true"><span><b>{t}</b><small>{k}</small></span><span class="arr">{ARROW}</span></span></a>'
         for i, (u, img, t, k) in enumerate(items))
-    return f'<div class="dz-grid">{cells}</div>'
+    return f'<div class="dz-fan" style="--n:{len(items)}">{cells}</div>'
 
 
 def chips(items):

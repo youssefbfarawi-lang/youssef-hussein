@@ -1038,3 +1038,38 @@ body{overflow-x:clip}
 .hx-dim{display:none}
 .hx .hx-dim{display:block;position:absolute;inset:0;background:rgb(6,8,20);opacity:0;will-change:opacity;pointer-events:none}
 .hx .wk.vid .wk-play{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ================= design work: a fan of panels, one open at a time ================= */
+.dz-fan{--gap:10px;--h:clamp(380px,56vh,520px);--open:calc(var(--h)*1.2785);display:flex;gap:var(--gap);height:var(--h);margin-top:34px}
+.dzp{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:26px;background:#0b0c14;color:#fff;text-decoration:none;isolation:isolate;transition:flex-basis .85s cubic-bezier(.22,.9,.24,1),flex-grow .85s cubic-bezier(.22,.9,.24,1)}
+.dzp.open{flex:0 0 min(var(--open),62%)}
+/* the picture keeps the open size all the time, so it is revealed instead of being stretched */
+.dzp img{position:absolute;left:50%;top:50%;width:calc(var(--open)*1.05);height:calc(var(--h)*1.05);max-width:none;object-fit:cover;transform:translate(-50%,-48.5%) scale(1.14);filter:brightness(.5) saturate(.75);transition:transform 1.1s cubic-bezier(.22,.9,.24,1),filter .7s}
+.dzp.open img{transform:translate(-50%,-48.5%);filter:none}
+.dzp::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);pointer-events:none}
+.dzp-side{position:absolute;left:50%;bottom:26px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:500 15px/1 var(--f-sat);white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.6);transition:opacity .35s .3s}
+.dzp.open .dzp-side{opacity:0;transition-delay:0s}
+.dzp-info{position:absolute;inset:auto 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 11px 11px 20px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 50%,rgba(255,255,255,.08)),rgba(12,15,36,.72);box-shadow:var(--glass-edge);white-space:nowrap;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .4s}
+.dzp.open .dzp-info{opacity:1;transform:none;transition:opacity .45s .38s,transform .7s var(--ease) .34s}
+.dzp-info b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.dzp-info small{display:block;margin-top:2px;font-size:13px;color:rgba(255,255,255,.7)}
+.dzp-info .arr{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--orchid)}
+html[dir="rtl"] .dzp-info{padding:11px 20px 11px 11px}
+html[dir="rtl"] .dzp-info .arr svg{transform:scaleX(-1)}
+.dzp:focus-visible{outline:2px solid #8ea2ff;outline-offset:3px}
+/* entrance: the panels rise one after another */
+.js .dz-fan:not(.in) .dzp{opacity:0}
+.js .dz-fan.in .dzp{animation:dzpIn .95s cubic-bezier(.2,.9,.25,1) calc(var(--i)*70ms) both}
+@keyframes dzpIn{from{opacity:0;transform:translateY(90px) scale(.94)}to{opacity:1;transform:none}}
+@media (min-width:761px) and (max-width:1000px){.dz-fan{--gap:8px;--h:400px}.dzp{border-radius:20px}.dzp-side{font-size:13.5px}}
+/* phones: the same fan, stacked; its total height never changes, so nothing jumps */
+@media (max-width:760px){
+  .dz-fan{--w:calc(100vw - 32px);--ph:calc(var(--w)*.782);--row:62px;--gap:8px;flex-direction:column;height:calc(var(--ph) + (var(--n) - 1)*(var(--row) + var(--gap)));margin-top:26px}
+  .dzp{border-radius:20px}
+  .dzp.open{flex:0 0 var(--ph)}
+  .dzp img{width:calc(var(--w)*1.05);height:calc(var(--ph)*1.05)}
+  .dzp-side{writing-mode:horizontal-tb;left:auto;inset-inline-start:20px;bottom:auto;top:31px;transform:translateY(-50%);font-size:16px}
+  .dzp-info{inset:auto 10px 10px}
+}
+@media (min-width:600px) and (max-width:760px){.dz-fan{--w:calc(100vw - 64px)}}
+@media (prefers-reduced-motion:reduce){.dzp,.dzp img,.dzp-info,.dzp-side{transition:none}.js .dz-fan .dzp{opacity:1!important;animation:none!important}}

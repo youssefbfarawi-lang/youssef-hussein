@@ -393,6 +393,28 @@
     addEventListener("keydown", e => { if (e.key === "Escape" && box.classList.contains("open")) close(); });
   }
 
+  /* ---------- design work: fan of panels ---------- */
+  $$(".dz-fan").forEach(fan => {
+    const ps = $$(".dzp", fan), canHover = matchMedia("(hover:hover)").matches;
+    let cur = 0, touched = false, seen = false, timer = 0;
+    const open = i => { cur = i; ps.forEach((p, k) => p.classList.toggle("open", k === i)); };
+    ps.forEach((p, i) => {
+      if (canHover) p.addEventListener("mouseenter", () => { touched = true; open(i); });
+      p.addEventListener("focus", () => { if (p.matches(":focus-visible")) { touched = true; open(i); } });
+      /* touch: the first tap opens the panel, the second one goes to the project */
+      p.addEventListener("click", e => { if (!p.classList.contains("open")) { e.preventDefault(); touched = true; open(i); } });
+    });
+    fan.addEventListener("mouseleave", () => { touched = false; });
+    const io = new IntersectionObserver(es => {
+      seen = es[0].isIntersecting;
+      if (seen) fan.classList.add("in");
+      clearInterval(timer);
+      /* until someone touches it, it walks through the projects by itself */
+      if (seen && !reduce) timer = setInterval(() => { if (!touched && !document.hidden) open((cur + 1) % ps.length); }, 3200);
+    }, { threshold: .25 });
+    io.observe(fan);
+  });
+
   /* ---------- typewriter (type 90ms, delete 55ms, pause 950ms) ---------- */
   $$("[data-type]").forEach(el => {
     const words = el.dataset.type.split("|");
