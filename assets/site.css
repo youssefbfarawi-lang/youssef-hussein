@@ -1073,3 +1073,9 @@ html[dir="rtl"] .dzp-info .arr svg{transform:scaleX(-1)}
 }
 @media (min-width:600px) and (max-width:760px){.dz-fan{--w:calc(100vw - 64px)}}
 @media (prefers-reduced-motion:reduce){.dzp,.dzp img,.dzp-info,.dzp-side{transition:none}.js .dz-fan .dzp{opacity:1!important;animation:none!important}}
+/* project name: a solid bar, so the artwork's own text never shows through; slim panels get a soft shade under the label */
+.dzp-info{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 50%,rgba(255,255,255,.07)),rgba(13,16,38,.95)}
+.dzp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 35%,rgba(5,7,18,.78));transition:opacity .5s;pointer-events:none}
+.dzp.open::before{opacity:0}
+.dzp-side,.dzp-info{z-index:2}
+@media (max-width:760px){.dzp::before{background:linear-gradient(to left,transparent 25%,rgba(5,7,18,.8))}html[dir="rtl"] .dzp::before{background:linear-gradient(to right,transparent 25%,rgba(5,7,18,.8))}}
