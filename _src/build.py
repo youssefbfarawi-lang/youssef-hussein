@@ -280,9 +280,9 @@ def ending(P):
   <div class="end-meta"><div class="byline"><img src="assets/img/avatar-mini.jpg" alt="" width="28" height="28">Youssef Hussein - {P["role"]}</div></div>
   <div class="rv" style="--rd:.5s;--ry:10px"><a class="gbtn b go" href="{wa(P["wa"])}" {EXT}><span class="halo"></span>Let's Go</a></div>
   <div class="end-foot">
-    <p class="legal">© <span data-year>2026</span> Youssef Hussein</p>
-    {f'<div class="socials">{soc}</div>' if soc else "<span></span>"}
-    {UP}
+    {f'<div class="socials">{soc}</div>' if soc else ""}
+    <div class="end-pill"><p class="legal">© <span data-year>2026</span> Youssef Hussein</p>
+    {UP}</div>
     <nav class="pages" aria-label="Pages">{"".join(f'<a href="{h}">{t}</a>' for h, t in ROW)}</nav>
   </div>
 </footer>"""

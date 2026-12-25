@@ -1079,3 +1079,37 @@ html[dir="rtl"] .dzp-info .arr svg{transform:scaleX(-1)}
 .dzp.open::before{opacity:0}
 .dzp-side,.dzp-info{z-index:2}
 @media (max-width:760px){.dzp::before{background:linear-gradient(to left,transparent 25%,rgba(5,7,18,.8))}html[dir="rtl"] .dzp::before{background:linear-gradient(to right,transparent 25%,rgba(5,7,18,.8))}}
+
+/* ================= end of the page: everything in one centered column ================= */
+.cta.end{padding-top:84px;gap:20px}
+.end-foot{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:26px}
+.end-pill{display:flex;align-items:center;gap:14px;padding:5px 5px 5px 20px;border-radius:999px;background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+html[dir="rtl"] .end-pill{padding:5px 20px 5px 5px}
+.end-foot .end-pill .legal{margin:0;padding:0;background:none;font-size:13.5px;white-space:nowrap}
+.end-foot .end-pill .totop{width:36px;height:36px;margin:0;background:#fff;color:rgb(38,72,232);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.end-foot .end-pill .totop:hover{background:#0a0a0c;color:#fff}
+.end-foot .pages{margin-top:8px}
+@media (max-width:760px){
+  .cta.end{padding-top:60px;gap:18px}
+  .end-foot{gap:20px;margin-top:18px}
+  .end-foot .pages{margin-top:2px;max-width:320px;gap:0 14px}
+}
+/* ================= the "I'm Youssef" lines on phones: each idea is one balanced block ================= */
+@media (max-width:760px){
+  .statement{display:flex;flex-direction:column;gap:20px}
+  .statement .row{display:block;margin:0 auto;max-width:340px;font-size:19px;line-height:2.05;text-align:center;text-wrap:balance}
+  .statement .row>span{display:inline;margin:0;white-space:normal}
+  .statement .row>.chip{display:inline-block;margin:0 5px;padding:4px 13px;font-size:17px;line-height:1.5;vertical-align:middle;white-space:nowrap}
+}
+@media (max-width:760px){
+  .statement .row>.chip{position:relative;top:-2px}
+  .end-foot .pages{max-width:260px}
+}
+/* about page: tighter gaps, touch-size arrow */
+.steps-head{padding-top:120px}.steps{margin-top:70px}
+@media (max-width:760px){
+  .steps-head{padding-top:84px}.steps{margin-top:40px}
+  .tags{gap:8px}.tags span{height:38px;padding:0 13px;font-size:14px}
+  .end-foot .end-pill .totop{width:42px;height:42px}
+  .end-foot .end-pill{padding-block:4px}
+}
