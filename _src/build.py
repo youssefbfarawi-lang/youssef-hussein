@@ -310,10 +310,6 @@ def about(P):
     A = P["about"]
     h = ABOUT_MAIN[: ABOUT_MAIN.index('<section class="cta rv"')]
     h = h.replace("Your AI Ads Creator", A["your"])
-    # each profile has its own photo; design keeps the original
-    pic = f"about-{P['key']}.jpg"
-    if (ROOT / "assets/img" / pic).exists():
-        h = h.replace("about-photo.jpg", pic)
     h = h.replace("AI Ads Creator &amp; Graphic Designer, based in Egypt.", P["role"] + ", based in Egypt.")
     # no WhatsApp icon here: the "Connect with me" button right below already opens WhatsApp
     icons = "<i></i>".join(f'<a href="{URL[n]}" {EXT} aria-label="{n}">{SVG[n]}</a>' for n in P["social"] if n != "WhatsApp")
