@@ -215,9 +215,9 @@ about_main = ABOUT_MAIN
 
 PAGES = {
     "index.html": ("index", "Youssef Hussein", "AI ads creator and graphic designer: AI video ads, AI UGC ads, AI product photography, social media design and branding.", "", home_main, True),
-    "ai.html": ("ai", "AI Ads | Youssef Hussein", "AI video ads, AI UGC ads and AI product photography made from your real product photos.", "ai.html", ai_main, False),
-    "design.html": ("design", "Graphic Design | Youssef Hussein", "Social media design, brand identity, logos and print design by Youssef Hussein.", "design.html", design_main, False),
-    "about.html": ("about", "About Youssef Hussein", "Youssef Hussein, AI ads creator and graphic designer based in Egypt: profile, experience and how I work.", "about.html", about_main, False),
+    "ai.html": ("ai", "AI Ads | Youssef Hussein", "AI video ads, AI UGC ads and AI product photography made from your real product photos.", "ai", ai_main, False),
+    "design.html": ("design", "Graphic Design | Youssef Hussein", "Social media design, brand identity, logos and print design by Youssef Hussein.", "design", design_main, False),
+    "about.html": ("about", "About Youssef Hussein", "Youssef Hussein, AI ads creator and graphic designer based in Egypt: profile, experience and how I work.", "about", about_main, False),
 }
 
 for name, (cur, title, desc, path, main, intro) in PAGES.items():
