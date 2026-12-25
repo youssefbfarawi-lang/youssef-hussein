@@ -852,25 +852,49 @@ html[dir="rtl"] .dz-go .arr svg{transform:scaleX(-1)}
 /* ---- headings and rows start on the same edge in every section ---- */
 .lined .exp,.lined .faq{margin-top:26px;padding-inline:0}
 .lined .job{padding-inline:0}
-/* ---- the end of the page: contact card and footer are one blue block down to the last pixel ---- */
-.cta.end{margin-top:110px;min-height:0;padding:120px 20px max(34px,env(safe-area-inset-bottom,0px));border-radius:40px 40px 0 0;text-align:center}
-/* a soft blue pool behind the text keeps it readable when a white ribbon passes under it */
-.cta.end::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(460px 260px at 50% 255px,rgba(38,72,232,.86) 0,rgba(38,72,232,.62) 45%,transparent 100%),linear-gradient(transparent 55%,rgba(26,52,196,.72) 100%)}
-.cta.end .byline{color:#fff}
-.end-foot{display:flex;flex-direction:column;align-items:center;margin-top:92px}
-.end-foot h5{margin:0 0 18px;font-family:var(--f-sat);font-size:18px;font-weight:500;color:#fff}
-.end-foot .socials{gap:12px}
-.end-foot .socials a{width:58px;height:58px;border-radius:18px;background:#0a0a0c;color:#fff;box-shadow:0 10px 26px rgba(6,14,70,.35)}
-.end-foot .socials a:hover{background:#fff;color:rgb(38,72,232)}
-.end-foot .socials svg{width:26px;height:26px}
-.end-foot .socials a:focus-visible,.end-foot .totop:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.end-foot .totop{width:46px;height:46px;margin-top:30px;background:#0a0a0c;color:#fff;box-shadow:none}
-.end-foot .totop:hover{background:#fff;color:rgb(38,72,232)}
-.end-foot .legal{margin:22px 0 0;font-size:13.5px;color:#fff}
-@media (max-width:760px){
-  .cta.end{margin-top:70px;padding-top:84px;border-radius:28px 28px 0 0}
-  .cta.end::before{background:radial-gradient(300px 240px at 50% 210px,rgba(38,72,232,.88) 0,rgba(38,72,232,.62) 50%,transparent 100%),linear-gradient(transparent 50%,rgba(26,52,196,.75) 100%)}
-  .end-foot{margin-top:66px}
+/* ---- liquid glass: one material for every light control on the site ---- */
+:root{
+  --glass:linear-gradient(145deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 42%,rgba(255,255,255,.11) 100%);
+  --glass-hi:linear-gradient(145deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.12) 45%,rgba(255,255,255,.2) 100%);
+  --glass-edge:inset 0 0 0 1px rgba(255,255,255,.14),inset 1.2px 1.4px 1px -.4px rgba(255,255,255,.75),inset -1.2px -1.4px 1px -.6px rgba(255,255,255,.42),inset 0 -8px 14px -8px rgba(255,255,255,.2),0 8px 22px rgba(4,8,40,.22);
+  --glass-blur:blur(10px) saturate(1.7) brightness(1.06);
 }
-.end-foot .legal{padding:7px 16px;border-radius:999px;background:rgba(24,48,186,.88)}
+.end-foot .socials a,.end-foot .totop,.srow a,.cv-links a,.cv-x,.more-btn,.obtn,.contact,.lang-sw,.connect{
+  background:var(--glass);box-shadow:var(--glass-edge);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);color:#fff}
+.end-foot .socials a:hover,.end-foot .totop:hover,.srow a:hover,.cv-links a:hover,.cv-x:hover,.more-btn:hover,.obtn:hover,.contact:hover,.lang-sw:hover,.connect:hover{
+  background:var(--glass-hi);box-shadow:var(--glass-edge);color:#fff}
+.svc .ic{background:var(--glass);box-shadow:var(--glass-edge)}
+@media (min-width:981px){
+  .links{border-color:transparent;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%,rgba(255,255,255,.07)),rgba(10,10,14,.62);box-shadow:var(--glass-edge);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+  .links a[aria-current="page"]{background:rgba(255,255,255,.14)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .end-foot .socials a,.end-foot .totop,.links{background:#0f1430;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+/* ---- the end of the page: a compact blue card that holds the footer too ---- */
+.cta.end{margin-top:96px;min-height:0;gap:18px;padding:60px 32px max(24px,env(safe-area-inset-bottom,0px));border-radius:36px 36px 0 0;text-align:center}
+.cta.end::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(430px 190px at 50% 130px,rgba(38,72,232,.88) 0,rgba(38,72,232,.6) 50%,transparent 100%),linear-gradient(transparent 60%,rgba(26,52,196,.6) 100%)}
+.cta.end h2{max-width:none;font-size:clamp(30px,3.2vw,44px)}
+.end-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px}
+.cta.end .byline{color:#fff}
+.cta.end .gbtn{height:48px}
+.end-foot{align-self:stretch;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;max-width:1320px;margin:30px auto 0}
+.end-foot .legal{justify-self:start;margin:0;font-size:13.5px;color:#fff;text-shadow:0 0 10px rgb(30,58,210),0 0 4px rgb(30,58,210)}
+.end-foot .socials{gap:12px}
+.end-foot .socials a{width:50px;height:50px;border-radius:50%}
+.end-foot .socials a:hover{transform:translateY(-3px) scale(1.05)}
+.end-foot .socials svg{width:22px;height:22px;filter:drop-shadow(0 0 3px rgba(20,40,170,.7))}
+.end-foot .totop{justify-self:end;width:44px;height:44px;margin:0}
+.end-foot .socials a:focus-visible,.end-foot .totop:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media (max-width:760px){
+  .cta.end{margin-top:64px;gap:16px;padding:48px 18px max(20px,env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0}
+  .cta.end::before{background:radial-gradient(260px 180px at 50% 120px,rgba(38,72,232,.9) 0,rgba(38,72,232,.6) 55%,transparent 100%),linear-gradient(transparent 55%,rgba(26,52,196,.65) 100%)}
+  .end-foot{grid-template-columns:1fr auto;gap:18px 12px;margin-top:22px}
+  .end-foot .socials{grid-column:1/-1;grid-row:1}
+}
+/* the ribbons stay under the soft blue pool, so the text is readable wherever they drift */
+.cta.end canvas{z-index:-2}
+.cta.end::before{background:radial-gradient(520px 190px at 50% 125px,rgba(40,74,236,.95) 0,rgba(40,74,236,.86) 45%,rgba(40,74,236,.4) 75%,transparent 100%),linear-gradient(transparent 62%,rgba(26,52,196,.7) 100%)}
+@media (max-width:760px){.cta.end::before{background:radial-gradient(300px 190px at 50% 120px,rgba(40,74,236,.95) 0,rgba(40,74,236,.86) 50%,rgba(40,74,236,.4) 80%,transparent 100%),linear-gradient(transparent 55%,rgba(26,52,196,.75) 100%)}}
+.menu-btn{background:var(--glass);box-shadow:var(--glass-edge)}

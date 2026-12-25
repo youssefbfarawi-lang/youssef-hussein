@@ -251,14 +251,12 @@ def ending(P):
     return f"""<footer class="cta end rv" style="--ry:40px" aria-label="Contact">
   <canvas aria-hidden="true"></canvas>
   <h2 data-split>{P["closing"]}</h2>
-  <div class="byline"><img src="assets/img/avatar-mini.jpg" alt="" width="28" height="28">Youssef Hussein - {P["role"]}</div>
-  <div class="badge"><span class="pulser"></span>Available Now</div>
-  <div class="rv" style="--rd:.8s;--ry:10px"><a class="gbtn b go" href="{wa(P["wa"])}" {EXT}><span class="halo"></span>Let's Go</a></div>
+  <div class="end-meta"><div class="byline"><img src="assets/img/avatar-mini.jpg" alt="" width="28" height="28">Youssef Hussein - {P["role"]}</div><div class="badge"><span class="pulser"></span>Available Now</div></div>
+  <div class="rv" style="--rd:.5s;--ry:10px"><a class="gbtn b go" href="{wa(P["wa"])}" {EXT}><span class="halo"></span>Let's Go</a></div>
   <div class="end-foot">
-    <h5>Follow me:</h5>
+    <p class="legal">© <span data-year>2026</span> Youssef Hussein</p>
     <div class="socials">{soc}</div>
     {UP}
-    <p class="legal">© <span data-year>2026</span> Youssef Hussein · {P["role"]}</p>
   </div>
 </footer>"""
 
