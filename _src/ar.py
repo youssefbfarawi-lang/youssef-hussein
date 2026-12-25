@@ -327,3 +327,8 @@ def _combo_attr(page):
 _old_translate = translate
 def translate(page, statement_en, statement_ar, lang_href_en):
     return _combo_attr(_old_translate(page, statement_en, statement_ar, lang_href_en))
+T.update({
+ "The Man and Dinosaur": "الرجل والديناصور", "Saudi Bonyan": "بنيان السعودية", "Trovo Travel": "تروفو للسياحة",
+ "Advertising Agency": "وكالة إعلانات", "BAKESTAR Bakery": "مخبز بيك ستار", "SUKARA Sweets": "سكرة للحلويات", "Bakery": "مخبز",
+ "Photo manipulation": "دمج صور", "Social media ads": "إعلانات سوشيال ميديا",
+})

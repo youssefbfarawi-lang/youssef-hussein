@@ -813,3 +813,21 @@ html[dir="rtl"] .wk.vid .wk-play svg{transform:none}
 html[dir="rtl"] .more-btn{padding:0 20px 0 7px}
 html[dir="rtl"] .more-btn .arr svg{transform:scaleX(-1)}
 html[dir="rtl"] .more-btn:hover .arr{transform:rotate(-45deg)}
+/* ================= Design work grid (covers from Behance) ================= */
+.dz-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:34px}
+.dz-grid .wk:nth-child(1),.dz-grid .wk:nth-child(2),.dz-grid .wk:nth-child(6),.dz-grid .wk:nth-child(7){grid-column:span 3}
+.dz-grid .wk:nth-child(3),.dz-grid .wk:nth-child(4),.dz-grid .wk:nth-child(5){grid-column:span 2}
+.wk.dz .wk-media{aspect-ratio:808/632;background:#0b0c14}
+.wk.dz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .5s}
+.wk.dz:hover img{transform:scale(1.05);filter:brightness(.72)}
+.dz-go{position:absolute;inset:auto 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;
+  background:rgba(10,12,24,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s var(--spring)}
+.dz-go .arr{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--orchid)}
+.wk.dz:hover .dz-go,.wk.dz:focus-visible .dz-go{opacity:1;transform:none}
+html[dir="rtl"] .dz-go{padding:8px 16px 8px 8px}
+html[dir="rtl"] .dz-go .arr svg{transform:scaleX(-1)}
+@media (max-width:760px){
+  .dz-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .dz-grid .wk:nth-child(n){grid-column:auto}
+  .dz-go{opacity:1;transform:none;inset:auto 10px 10px;font-size:13px}
+}
