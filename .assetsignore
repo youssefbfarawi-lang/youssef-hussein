@@ -5,3 +5,4 @@ wrangler.jsonc
 .nojekyll
 README.md
 _src
+.gitignore

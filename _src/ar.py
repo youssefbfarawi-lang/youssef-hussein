@@ -332,3 +332,67 @@ T.update({
  "Advertising Agency": "وكالة إعلانات", "BAKESTAR Bakery": "مخبز بيك ستار", "SUKARA Sweets": "سكرة للحلويات", "Bakery": "مخبز",
  "Photo manipulation": "دمج صور", "Social media ads": "إعلانات سوشيال ميديا",
 })
+
+# ---------- two separate profiles ----------
+T.update({
+ "I turn your product photos into video ads people stop to watch.": "أحوّل صور منتجك إلى إعلانات فيديو يتوقف الناس لمشاهدتها.",
+ "I design social media posts, logos and brand identities people remember.": "أصمم بوستات السوشيال ميديا والشعارات والهويات البصرية التي يتذكرها الناس.",
+ "Where I’ve worked": "أين عملت", "Ads &amp; Visual Content": "إعلانات ومحتوى بصري",
+ "Let’s make your next ad": "لنصنع إعلانك القادم", "Let’s design something together": "لنصمم شيئًا معًا",
+ "Youssef Hussein - Graphic Designer": "يوسف حسين - مصمم جرافيك",
+ "Youssef Hussein · AI Ads Creator": "يوسف حسين · صانع إعلانات بالذكاء الاصطناعي",
+ "Youssef Hussein · Graphic Designer": "يوسف حسين · مصمم جرافيك",
+ "AI Ads Creator, based in Egypt.": "صانع إعلانات بالذكاء الاصطناعي، مقيم في مصر.",
+ "Graphic Designer, based in Egypt.": "مصمم جرافيك، مقيم في مصر.",
+ "Defy AD Agency": "وكالة ديفاي للإعلان", "Logo Design": "تصميم الشعارات", "Print Design": "تصميم المطبوعات", "Photo Manipulation": "دمج الصور",
+ "Let’s make your brand easy to recognize.": "لنجعل علامتك التجارية سهلة التمييز.",
+ "What do you need from me to start a design?": "ماذا تحتاج مني لبدء التصميم؟",
+ "Your logo if you have one, the text that goes on the design, where it will be used, and a few designs you like. If you’re starting a new brand, tell me what you sell and who buys it.":
+   "شعارك إن وُجد، والنص الذي سيُكتب على التصميم، ومكان استخدامه، وبعض التصميمات التي تعجبك. وإذا كنت تبدأ علامة تجارية جديدة، أخبرني ماذا تبيع ومن يشتري منك.",
+ "Which files will I receive?": "ما الملفات التي سأستلمها؟",
+ "Ready-to-post images for social media, and print-ready files for anything that gets printed. If you also need the editable source files, tell me before we start.":
+   "صور جاهزة للنشر على السوشيال ميديا، وملفات جاهزة للطباعة لأي شيء سيُطبع. وإذا كنت تحتاج أيضًا إلى الملفات المفتوحة القابلة للتعديل، أخبرني قبل أن نبدأ.",
+ "How long does a design take?": "كم يستغرق التصميم؟",
+ "It depends on the number of designs and revision rounds. We agree on the delivery date before I start.":
+   "يعتمد ذلك على عدد التصميمات وجولات التعديل. ونتفق على موعد التسليم قبل أن أبدأ.",
+ "Brief &amp; Brand Study": "فهم المطلوب ودراسة البراند",
+ "I start with what you sell, who you sell to and where the design will be used. I go through your logo, colors and past designs, so the new work fits what people already know about you.":
+   "أبدأ بما تبيعه ولمن تبيعه وأين سيُستخدم التصميم. أراجع شعارك وألوانك وتصميماتك السابقة، حتى يتماشى العمل الجديد مع ما يعرفه الناس عنك.",
+ "Direction &amp; References": "الاتجاه والأمثلة المرجعية",
+ "I collect references and choose the direction: layout, type, colors and image style. You see it early, before I spend time on details.":
+   "أجمع أمثلة مرجعية وأحدد الاتجاه: التكوين والخطوط والألوان وأسلوب الصور. وتراه مبكرًا قبل أن أدخل في التفاصيل.",
+ "I build the design around one clear message, then check that it reads well at its real size, on a phone screen or on paper.":
+   "أبني التصميم حول رسالة واحدة واضحة، ثم أتأكد أنه مقروء بمقاسه الحقيقي، على شاشة الموبايل أو على الورق.",
+ "Feedback &amp; Delivery": "الملاحظات والتسليم",
+ "I apply your notes, then deliver the final files in the sizes you need, ready to post or ready to print.":
+   "أطبّق ملاحظاتك، ثم أسلّم الملفات النهائية بالمقاسات التي تحتاجها، جاهزة للنشر أو للطباعة.",
+ # CVs
+ "AI video ads, UGC-style ads and product photography": "إعلانات فيديو وإعلانات UGC وصور منتجات بالذكاء الاصطناعي",
+ "I produce video ads, UGC-style ads and product photography with AI for brands and advertising agencies. I handle the full process: concept, storyboard, image generation, animation, and the final edit with music and sound. Every shot is built from the client’s real product photos and checked for accuracy before it is animated. I deliver on time and keep learning as the tools change.":
+   "أنتج إعلانات فيديو وإعلانات بأسلوب UGC وصور منتجات بالذكاء الاصطناعي للعلامات التجارية ووكالات الإعلان. أتولى العملية كاملة: الفكرة، والستوري بورد، وتوليد الصور، والأنيميشن، والمونتاج النهائي بالموسيقى والصوت. كل لقطة مبنية على صور منتج العميل الحقيقية، وأراجع دقتها قبل تحريكها. ألتزم بالمواعيد وأواصل التعلّم مع تطوّر الأدوات.",
+ "AI platforms: Higgsfield, Magnific and Google Flow.": "منصات الذكاء الاصطناعي: Higgsfield، Magnific، Google Flow.",
+ "Ads and visual content for brands and agencies": "إعلانات ومحتوى بصري للعلامات التجارية والوكالات",
+ "Social media design, brand identity, logos and print · 3+ years": "سوشيال ميديا وهويات بصرية وشعارات ومطبوعات · أكثر من 3 سنوات",
+ "I am a graphic designer with over three years of experience in social media content, brand identities, logos and print for companies and advertising agencies. I start from the brand and its audience, then build clear layouts with strong type and color that stay consistent across every piece. I deliver on time, take feedback well, and prepare files properly for screen and print.":
+   "مصمم جرافيك بخبرة أكثر من ثلاث سنوات في محتوى السوشيال ميديا والهويات البصرية والشعارات والمطبوعات للشركات ووكالات الإعلان. أبدأ من البراند وجمهوره، ثم أبني تكوينات واضحة بخطوط وألوان قوية تبقى متناسقة في كل تصميم. ألتزم بالمواعيد، وأتقبّل الملاحظات، وأجهّز الملفات بشكل صحيح للشاشة والطباعة.",
+ "Social media design: posts, ad designs and carousels.": "تصميم السوشيال ميديا: بوستات وتصميمات إعلانية وكاروسيل.",
+ "Brand identity and logo design.": "تصميم الهوية البصرية والشعارات.",
+ "Print design: company folders, business cards, flyers and menus.": "تصميم المطبوعات: فولدرات الشركات وكروت البزنس والفلايرز والمنيوهات.",
+ "Photo manipulation and image merging.": "دمج الصور ومعالجتها.", "Layout, typography and color.": "التكوين والخطوط والألوان.",
+ "Graphic design for brands and agencies": "تصميم جرافيك للعلامات التجارية والوكالات",
+ "Youssef Hussein | AI Ads Creator": "يوسف حسين | صانع إعلانات بالذكاء الاصطناعي",
+ "Youssef Hussein | Graphic Designer": "يوسف حسين | مصمم جرافيك",
+ "About Youssef Hussein | AI Ads Creator": "عن يوسف حسين | صانع إعلانات بالذكاء الاصطناعي",
+ "About Youssef Hussein | Graphic Designer": "عن يوسف حسين | مصمم جرافيك",
+})
+A.update({
+ "Youssef Hussein, AI ads creator based in Egypt: profile, experience and how I work.": "يوسف حسين، صانع إعلانات بالذكاء الاصطناعي مقيم في مصر: نبذة عني، وخبراتي، وطريقة عملي.",
+ "Youssef Hussein, graphic designer based in Egypt: profile, experience and how I work.": "يوسف حسين، مصمم جرافيك مقيم في مصر: نبذة عني، وخبراتي، وطريقة عملي.",
+})
+RAW += [
+ ('Youssef Hussein, <span class="soft">Your Graphic Designer</span>', 'يوسف حسين، <span class="soft">مصمم الجرافيك الخاص بك</span>'),
+ ("<b>I make ads with AI, built around your real product.</b><br>Brands and advertising agencies send me product photos. I turn them into <b>video ads</b>, <b>UGC-style ads</b> and <b>product images</b> ready to post or run.<br>I do every step myself: the idea, the storyboard, the AI visuals, the animation, the edit and the sound. You talk to one person from the first message to the final file.",
+  "<b>أصنع إعلانات بالذكاء الاصطناعي مبنية على منتجك الحقيقي.</b><br>ترسل لي العلامات التجارية ووكالات الإعلان صور المنتج، فأحوّلها إلى <b>إعلانات فيديو</b> و<b>إعلانات بأسلوب UGC</b> و<b>صور منتجات</b> جاهزة للنشر أو للإعلان الممول.<br>أنفّذ كل خطوة بنفسي: الفكرة، والستوري بورد، وصور الذكاء الاصطناعي، والأنيميشن، والمونتاج، والصوت. تتعامل مع شخص واحد من أول رسالة حتى الملف النهائي."),
+ ("<b>I design for brands that want to be recognized.</b><br>For over <b>three years</b> I’ve designed <b>social media content</b>, <b>brand identities</b>, <b>logos</b> and <b>print</b> for companies and advertising agencies.<br>I start from what you sell and who buys it, then make every piece clear, readable and true to your brand, from a single post to a full identity.",
+  "<b>أصمم للعلامات التجارية التي تريد أن يميّزها الناس.</b><br>منذ أكثر من <b>ثلاث سنوات</b> أصمم <b>محتوى السوشيال ميديا</b> و<b>الهويات البصرية</b> و<b>الشعارات</b> و<b>المطبوعات</b> للشركات ووكالات الإعلان.<br>أبدأ بما تبيعه ومن يشتريه، ثم أجعل كل تصميم واضحًا ومقروءًا ومعبّرًا عن علامتك، من بوست واحد إلى هوية كاملة."),
+]

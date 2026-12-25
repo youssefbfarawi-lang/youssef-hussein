@@ -849,3 +849,27 @@ html[dir="rtl"] .dz-go .arr svg{transform:scaleX(-1)}
   .dz-grid .wk:nth-child(n){grid-column:auto}
 }
 #tools .skills{padding-inline:0;margin-top:30px}
+/* ---- headings and rows start on the same edge in every section ---- */
+.lined .exp,.lined .faq{margin-top:26px;padding-inline:0}
+.lined .job{padding-inline:0}
+/* ---- the end of the page: contact card and footer are one blue block down to the last pixel ---- */
+.cta.end{margin-top:110px;min-height:0;padding:120px 20px max(34px,env(safe-area-inset-bottom,0px));border-radius:40px 40px 0 0;text-align:center}
+/* a soft blue pool behind the text keeps it readable when a white ribbon passes under it */
+.cta.end::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(460px 260px at 50% 255px,rgba(38,72,232,.86) 0,rgba(38,72,232,.62) 45%,transparent 100%),linear-gradient(transparent 55%,rgba(26,52,196,.72) 100%)}
+.cta.end .byline{color:#fff}
+.end-foot{display:flex;flex-direction:column;align-items:center;margin-top:92px}
+.end-foot h5{margin:0 0 18px;font-family:var(--f-sat);font-size:18px;font-weight:500;color:#fff}
+.end-foot .socials{gap:12px}
+.end-foot .socials a{width:58px;height:58px;border-radius:18px;background:#0a0a0c;color:#fff;box-shadow:0 10px 26px rgba(6,14,70,.35)}
+.end-foot .socials a:hover{background:#fff;color:rgb(38,72,232)}
+.end-foot .socials svg{width:26px;height:26px}
+.end-foot .socials a:focus-visible,.end-foot .totop:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.end-foot .totop{width:46px;height:46px;margin-top:30px;background:#0a0a0c;color:#fff;box-shadow:none}
+.end-foot .totop:hover{background:#fff;color:rgb(38,72,232)}
+.end-foot .legal{margin:22px 0 0;font-size:13.5px;color:#fff}
+@media (max-width:760px){
+  .cta.end{margin-top:70px;padding-top:84px;border-radius:28px 28px 0 0}
+  .cta.end::before{background:radial-gradient(300px 240px at 50% 210px,rgba(38,72,232,.88) 0,rgba(38,72,232,.62) 50%,transparent 100%),linear-gradient(transparent 50%,rgba(26,52,196,.75) 100%)}
+  .end-foot{margin-top:66px}
+}

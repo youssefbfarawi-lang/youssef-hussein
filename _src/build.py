@@ -1,7 +1,10 @@
 """Builds the site pages from the saved templates in this folder.
 
-Pages: index.html (hub with two doors), ai.html, design.html, about.html,
-and their Arabic versions under ar/. Run from the repo root:  python3 _src/build.py
+Two separate profiles that never link to each other:
+  AI ads:          index.html, about.html
+  Graphic design:  design.html, design-about.html
+plus their Arabic versions under ar/. The copy of each profile is in profiles.py.
+Run from the repo root:  python3 _src/build.py   (CV PDFs: python3 _src/cv_pdf.py)
 """
 import hashlib
 import re
@@ -68,14 +71,16 @@ SVC_CARDS = re.findall(r'<article class="card svc.*?</article>', HOME, re.S)
 OLD_WA = "https://wa.me/qr/GN5DE5CB6URFF1"
 
 
-def nav(cur):
-    items = [("index", "./", "Home"), ("ai", "ai.html", "AI Ads"), ("design", "design.html", "Design"),
-             ("about", "about.html", "About"), ("faq", "./#faq", "FAQs")]
+def nav(P, cur):
+    home = P["home"]
+    at = "" if cur == "home" else home
+    items = [("home", home, "Home"), ("work", at + "#work", "Work"), ("services", at + "#services", "Services"),
+             ("about", P["about_page"], "About"), ("faq", at + "#faq", "FAQs")]
     links = "\n    ".join(
         f'<a href="{h}"{" aria-current=\"page\"" if k == cur else ""}>{t}</a>' for k, h, t in items)
     dot = '<span class="dot-arrow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
     return f'''<header class="nav">
-  <a class="logo" href="./" aria-label="Youssef Hussein, home"><img src="assets/img/logo.png" alt="يوسف حسين" width="66" height="66"></a>
+  <a class="logo" href="{home}" aria-label="Youssef Hussein, home"><img src="assets/img/logo.png" alt="يوسف حسين" width="66" height="66"></a>
   <nav class="links" id="menu" aria-label="Main">
     {links}
     <a class="m-contact" href="{wa()}" {EXT}>Contact {dot}</a>
@@ -107,9 +112,9 @@ def head(title, desc, path):
     return h
 
 
-def page(cur, title, desc, path, main, intro=False):
+def page(P, cur, title, desc, path, main, intro=False):
     body = (f'<body data-palette="{"about" if cur == "about" else "home"}">\n' + (INTRO if intro else "") + STAGE
-            + nav(cur) + "\n" + main + "\n" + CV
+            + nav(P, cur) + "\n" + main + "\n" + cv(P)
             + f'<script src="assets/site.js?v={ver("assets/site.js")}"></script>\n</body>\n</html>\n')
     return (head(title, desc, path) + body).replace(OLD_WA, wa())
 
@@ -132,15 +137,6 @@ def service_cards(cards, kind):
         c = c.replace("</ul>", f'</ul>\n      <span class="svc-go">Ask about this <span class="arr">{ARROW}</span></span>', 1)
         out.append(c)
     return f'<div class="svc-grid n{len(out)}">{"".join(out)}</div>'
-
-
-def work_grid(kind, items, link, link_label):
-    cells = "".join(
-        f'<a class="wk {kind} rv" style="--rd:{i * 0.06:.2f}s" href="{link}" {EXT} data-slot="{kind}-{i + 1}">'
-        f'<span class="wk-media"><span class="wk-glow"></span><span class="wk-play" aria-hidden="true">{ARROW}</span></span>'
-        f'<span class="wk-cap"><b>{t}</b><small>{link_label}</small></span></a>'
-        for i, t in enumerate(items))
-    return f'<div class="wk-grid {kind}">{cells}</div>'
 
 
 PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>'
@@ -202,82 +198,155 @@ def chips(items):
         f'<span data-split style="--sd:{i * 0.03:.2f}s">{t}</span>' for i, t in enumerate(items)) + "</div>"
 
 
-def page_hero(kind, eyebrow, title, lede, primary_text, primary_href, secondary_text):
-    g = "" if kind == "ai" else " m"
-    return f'''<section class="phero gut {kind}" id="top">
-  <div class="stars"></div>
-  <span class="eyebrow rv" style="--rb:6px">{eyebrow}</span>
-  <h1 class="phero-t" data-split>{title}</h1>
-  <p class="lede" data-words style="--sd:.4s">{lede}</p>
-  <div class="cta-row rv" style="--rd:.7s"><a class="gbtn{g}" href="{primary_href}" {EXT}><span class="halo"></span>{primary_text}</a><a class="obtn" href="#work">{secondary_text}</a></div>
-</section>'''
+# ---------- two separate profiles ----------
+# AI ads:         /        and /about
+# Graphic design: /design  and /design-about
+# The two never link to each other, and each has its own copy, FAQ, CV and social links.
+SVG = {m[0]: m[1] for m in re.findall(r'aria-label="(Facebook|Behance|LinkedIn|Instagram)">(<svg.*?</svg>)', FOOTER, re.S)}
+SVG["WhatsApp"] = re.search(r'(<svg(?:(?!<svg).)*?</svg>)WhatsApp', CV, re.S).group(1)
+UP = re.search(r'<button class="totop".*?</button>', FOOTER, re.S).group(0)
+FAQ_ITEM = re.search(r'<svg.*?</svg>', FAQ, re.S).group(0)
+URL = {"Instagram": INSTA, "Facebook": "https://www.facebook.com/youssefhusseinai/",
+       "LinkedIn": "https://www.linkedin.com/in/youssef-hussein-", "Behance": BEHANCE, "WhatsApp": wa()}
+from profiles import PROFILES  # noqa: E402
 
 
-# ---------- hub home ----------
-DOORS = f'''<div class="doors rv" style="--rd:.8s">
-    <a class="door ai" href="ai.html"><span class="door-bg" aria-hidden="true"></span>
-      <span class="door-k">01 · AI production</span>
-      <span class="door-t">AI Ads</span>
-      <span class="door-p">Video ads, UGC ads and product photos made with AI.</span>
-      <span class="door-go">See AI work <span class="arr">{ARROW}</span></span></a>
-    <a class="door design" href="design.html"><span class="door-bg" aria-hidden="true"></span>
-      <span class="door-k">02 · Design</span>
-      <span class="door-t">Graphic Design</span>
-      <span class="door-p">Social media designs, brand identities and logos.</span>
-      <span class="door-go">See design work <span class="arr">{ARROW}</span></span></a>
+def statement(rows):
+    out = []
+    for i, r in enumerate(rows):
+        cells = "".join(f'<span class="chip">{x[1:]}</span>' if x[0] == "*" else f"<span>{x}</span>" for x in r)
+        out.append(f'  <div class="row rv" style="--rd:{i * 0.06:.2f}s" data-sb>{cells}</div>')
+    return '<section class="statement gut" id="experience" aria-label="About me">\n' + "\n".join(out) + "\n</section>"
+
+
+def hero(P):
+    h = re.sub(r'<h1 class="title.*?</h1>', f'<h1 class="title rv" style="--rd:.4s">{P["role"]}</h1>', HERO, flags=re.S)
+    h = re.sub(r'(<p class="lede"[^>]*>).*?</p>', lambda m: m.group(1) + P["lede"] + "</p>", h, flags=re.S)
+    row = (f'<div class="cta-row rv" style="--rd:.8s"><a class="gbtn {P["glow"]}" href="{wa(P["wa"])}" {EXT}><span class="halo"></span>Start a project</a>'
+           f'<a class="obtn" href="#work">See the work</a><button class="obtn" type="button" data-cv aria-haspopup="dialog">My CV</button></div>\n')
+    h = re.sub(r'<div class="cta-row rv".*?</div>\n', lambda m: row, h, count=1, flags=re.S)
+    return h.replace("data-ticker", f'data-ticker="{P["key"]}"')
+
+
+def experience(P):
+    jobs = "".join(
+        f'<div class="job" data-sb><div class="role" data-split>{r}</div><div class="co"><span data-split style="--sd:.15s">{c}</span><small data-split style="--sd:.3s">{d}</small></div></div>'
+        for r, c, d in P["jobs"])
+    return (f'<section class="block gut lined" id="experience-1"><div class="wrap">\n  {eyebrow_head("Experience", "Where I’ve worked")}\n'
+            f'  <div class="exp">{jobs}</div>\n</div></section>')
+
+
+def faq(P):
+    q = "".join(
+        f'<div class="q rv" style="--rd:{i * 0.04:.2f}s"><button id="fq{i}" aria-expanded="false" aria-controls="fa{i}"><span>{t}</span>{FAQ_ITEM}</button>'
+        f'<div class="a" id="fa{i}" role="region" aria-labelledby="fq{i}"><div>{a}</div></div></div>'
+        for i, (t, a) in enumerate(P["faq"]))
+    return (f'<section class="block gut lined" id="faq"><div class="wrap">\n  {eyebrow_head("FAQs", "Frequently asked questions")}\n'
+            f'  <div class="faq">{q}</div>\n</div></section>')
+
+
+def ending(P):
+    """Contact card and footer in one: the blue ribbons run to the very end of the page."""
+    soc = "".join(f'<a href="{URL[n]}" {EXT} aria-label="{n}">{SVG[n]}</a>' for n in P["social"])
+    return f"""<footer class="cta end rv" style="--ry:40px" aria-label="Contact">
+  <canvas aria-hidden="true"></canvas>
+  <h2 data-split>{P["closing"]}</h2>
+  <div class="byline"><img src="assets/img/avatar-mini.jpg" alt="" width="28" height="28">Youssef Hussein - {P["role"]}</div>
+  <div class="badge"><span class="pulser"></span>Available Now</div>
+  <div class="rv" style="--rd:.8s;--ry:10px"><a class="gbtn b go" href="{wa(P["wa"])}" {EXT}><span class="halo"></span>Let's Go</a></div>
+  <div class="end-foot">
+    <h5>Follow me:</h5>
+    <div class="socials">{soc}</div>
+    {UP}
+    <p class="legal">© <span data-year>2026</span> Youssef Hussein · {P["role"]}</p>
   </div>
-  <button class="cv-link rv" style="--rd:1s" type="button" data-cv aria-haspopup="dialog">My CV</button>'''
+</footer>"""
 
-hero = re.sub(r'<div class="cta-row rv".*?</div>\n', DOORS + "\n", HERO, count=1, flags=re.S)
-home_main = "<main>\n" + "\n".join([hero, STATEMENT, STATS, EXPERIENCE, FAQ, CTA, FOOTER]) + "\n</main>"
 
-# ---------- AI page ----------
-ai_cards = [c for c in SVC_CARDS if " ai " in c[:40] or "svc ai" in c[:40]]
-ai_main = "<main>\n" + "\n".join([
-    page_hero("ai", "AI Ads", "Ads that stop the scroll",
-              "Cinematic product ads, UGC-style ads and product photos, made with AI from your real product photos.",
-              "Start a project", wa("Hi Youssef, I want an AI ad for my product"), "See the work"),
-    f'<section class="block gut" id="work"><div class="wrap">\n  {eyebrow_head("Selected work", "Recent AI ads")}\n  '
-    + video_grid(AI_WORK)
-    + f'\n  <div class="wk-more rv"><a class="more-btn ai" href="{INSTA}" {EXT}><span class="mb-ic"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="40"/><rect x="32" y="32" width="192" height="192" rx="48"/><circle cx="180" cy="76" r="6" fill="currentColor"/></svg></span><span class="mb-t">More on Instagram</span><span class="arr">{ARROW}</span></a></div>\n</div></section>',
-    f'<section class="block gut svc-sec" id="services"><div class="wrap">\n  {eyebrow_head("Services", "What I can make for you", "Pick a service and send me a message. I reply on WhatsApp.")}\n  {service_cards(ai_cards, "ai")}\n</div></section>',
-    f'<section class="block gut" id="tools"><div class="wrap">\n  {eyebrow_head("Tools", "AI tools I use")}\n  '
-    + chips(["Higgsfield", "Magnific", "Google Flow", "Nano Banana Pro", "Seedance 2.0", "Kling", "Seedream", "Midjourney", "Adobe Premiere Pro"]) + "\n</div></section>",
-    CTA, FOOTER]) + "\n</main>"
+def cv(P):
+    C = P["cv"]
+    h = re.sub(r'<span class="eyebrow">.*?</span>', f'<span class="eyebrow">{P["role"]}</span>', CV, count=1)
+    h = h.replace("Youssef_Hussein_CV.pdf", C["file"])
+    h = re.sub(r'<p class="cv-lead">.*?</p>\s*<p>.*?</p>', lambda m: f'<p class="cv-lead">{C["lead"]}</p>\n      <p>{C["about"]}</p>', h, flags=re.S)
+    h = re.sub(r'<ul class="cv-list">.*?</ul>', lambda m: '<ul class="cv-list">' + "".join(f"<li>{x}</li>" for x in C["skills"]) + "</ul>", h, flags=re.S)
+    h = re.sub(r'<ol class="cv-time">.*?</ol>', lambda m: '<ol class="cv-time">' + "".join(
+        f'<li class="cv-ev {k}"><span class="when">{w}</span><div><b>{b}</b><small>{t}</small></div></li>' for k, w, b, t in C["time"]) + "</ol>", h, flags=re.S)
+    if not any(x[0] == "study" for x in C["time"]):
+        h = h.replace("<h3>Experience &amp; training</h3>", "<h3>Experience</h3>")
+    h = re.sub(r'<ol class="cv-courses">.*?</ol>', lambda m: '<ol class="cv-courses">' + "".join(f"<li>{x}</li>" for x in C["courses"]) + "</ol>", h, flags=re.S)
+    h = re.sub(r'(<div class="cv-links">).*?(</div>)', lambda m: m.group(1) + "".join(
+        f'<a href="{URL[n]}" {EXT}>{SVG[n]}{n}</a>' for n in P["social"]) + m.group(2), h, flags=re.S)
+    return h
 
-# ---------- Design page ----------
+
+def about(P):
+    A = P["about"]
+    h = ABOUT_MAIN[: ABOUT_MAIN.index('<section class="cta rv"')]
+    h = h.replace("Your AI Ads Creator", A["your"])
+    h = h.replace("AI Ads Creator &amp; Graphic Designer, based in Egypt.", P["role"] + ", based in Egypt.")
+    h = re.sub(r'<div class="srow">.*?</div>', lambda m: '<div class="srow">' + "<i></i>".join(
+        f'<a href="{URL[n]}" {EXT} aria-label="{n}">{SVG[n]}</a>' for n in P["social"]) + "</div>", h, flags=re.S)
+    h = re.sub(r'<p class="bio">.*?</p>', lambda m: f'<p class="bio">{A["bio"]}</p>', h, flags=re.S)
+    h = re.sub(r'<p class="sign">.*?</p>', lambda m: f'<p class="sign">{A["sign"]}</p>', h, flags=re.S)
+    h = re.sub(r'(<div class="tags" id="about-skills">).*?</div>', lambda m: m.group(1) + "".join(f"<span>{x}</span>" for x in A["tags"]) + "</div>", h, flags=re.S)
+    h = re.sub(r'<div class="erows">.*?</div></div>', lambda m: '<div class="erows">' + "".join(
+        f'<div class="erow"><span>{r}</span><span class="c">{c}</span><b>{y}</b></div>' for r, c, y in A["rows"]) + "</div>", h, flags=re.S)
+    steps = iter(A["steps"])
+    h = re.sub(r'(<span class="eyebrow">Step \d+</span>)<h3>.*?</h3><p>.*?</p>',
+               lambda m: (lambda st: f'{m.group(1)}<h3>{st[0]}</h3><p>{st[1]}</p>')(next(steps)), h, flags=re.S)
+    return h + ending(P) + "\n</main>"
+
+
+def more(kind, href, label, icon):
+    return (f'\n  <div class="wk-more rv"><a class="more-btn {kind}" href="{href}" {EXT}><span class="mb-ic">{icon}</span>'
+            f'<span class="mb-t">{label}</span><span class="arr">{ARROW}</span></a></div>\n</div></section>')
+
+
+IC_INSTA = '<svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="40"/><rect x="32" y="32" width="192" height="192" rx="48"/><circle cx="180" cy="76" r="6" fill="currentColor"/></svg>'
+IC_BE = '<svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M160 80h56M24 72h68a32 32 0 0 1 0 64H24zM24 136h80a32 32 0 0 1 0 64H24zM152 160h80a40 40 0 1 0-12 28.6"/></svg>'
+IC_PRINT = '<svg width="24" height="24" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M68 80V40h120v40"/><path d="M68 176H32V96a16 16 0 0 1 16-16h160a16 16 0 0 1 16 16v80h-36"/><rect x="68" y="148" width="120" height="68"/><circle cx="186" cy="114" r="5" fill="currentColor"/></svg>'
+
+ai_cards = [c for c in SVC_CARDS if "svc ai" in c[:40]]
 design_cards = [c for c in SVC_CARDS if "svc design" in c[:45]]
-design_cards.append(design_cards[-1]
+print_card = (design_cards[-1]
     .replace("Brand Identity &amp; Logos", "Print Design")
     .replace("Clean, timeless logos and visual identities that stay consistent everywhere, from print to screen.",
              "Company folders, business cards, flyers and menus, ready for print.")
     .replace("<li>Logos</li><li>Brand guides</li><li>Print</li>", "<li>Folders</li><li>Business cards</li><li>Flyers</li>"))
-design_main = "<main>\n" + "\n".join([
-    page_hero("design", "Graphic Design", "Designs that make brands look the part",
-              "Social media designs, brand identities and print, built on three years of design work.",
-              "Start a project", wa("Hi Youssef, I need a design for my brand"), "See the work"),
-    f'<section class="block gut" id="work"><div class="wrap">\n  {eyebrow_head("Selected work", "Recent design work")}\n  '
-    + design_grid(DESIGN_WORK)
-    + f'\n  <div class="wk-more rv"><a class="more-btn design" href="{BEHANCE}" {EXT}><span class="mb-ic"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M160 80h56M24 72h68a32 32 0 0 1 0 64H24zM24 136h80a32 32 0 0 1 0 64H24zM152 160h80a40 40 0 1 0-12 28.6"/></svg></span><span class="mb-t">More on Behance</span><span class="arr">{ARROW}</span></a></div>\n</div></section>',
-    f'<section class="block gut svc-sec" id="services"><div class="wrap">\n  {eyebrow_head("Services", "What I can design for you", "Pick a service and send me a message. I reply on WhatsApp.")}\n  {service_cards(design_cards, "design")}\n</div></section>',
-    f'<section class="block gut" id="tools"><div class="wrap">\n  {eyebrow_head("Tools", "Design tools I use")}\n  '
-    + chips(["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe After Effects"]) + "\n</div></section>",
-    CTA, FOOTER]) + "\n</main>"
+design_cards.append(re.sub(r"<svg.*?</svg>", lambda m: IC_PRINT, print_card, count=1, flags=re.S))
 
-# ---------- About ----------
-about_main = ABOUT_MAIN
+WORK = {
+    "ai": (video_grid(AI_WORK) + more("ai", INSTA, "More on Instagram", IC_INSTA)),
+    "design": (design_grid(DESIGN_WORK) + more("design", BEHANCE, "More on Behance", IC_BE)),
+}
+CARDS = {"ai": ai_cards, "design": design_cards}
 
+
+def profile_home(P):
+    k = P["key"]
+    return "<main>\n" + "\n".join([
+        hero(P),
+        f'<section class="block gut" id="work"><div class="wrap">\n  {eyebrow_head("Selected work", P["work_title"])}\n  ' + WORK[k],
+        statement(P["statement"]),
+        STATS,
+        f'<section class="block gut svc-sec" id="services"><div class="wrap">\n  {eyebrow_head("Services", P["svc_title"], "Pick a service and send me a message. I reply on WhatsApp.")}\n  {service_cards(CARDS[k], k)}\n</div></section>',
+        f'<section class="block gut" id="tools"><div class="wrap">\n  {eyebrow_head("Tools", P["tools_title"])}\n  {chips(P["tools"])}\n</div></section>',
+        experience(P), faq(P), ending(P)]) + "\n</main>"
+
+
+AI, DE = PROFILES["ai"], PROFILES["design"]
+# file: (profile, nav key, title, description, clean path, main, intro animation)
 PAGES = {
-    "index.html": ("index", "Youssef Hussein", "AI ads creator and graphic designer: AI video ads, AI UGC ads, AI product photography, social media design and branding.", "", home_main, True),
-    "ai.html": ("ai", "AI Ads | Youssef Hussein", "AI video ads, AI UGC ads and AI product photography made from your real product photos.", "ai", ai_main, False),
-    "design.html": ("design", "Graphic Design | Youssef Hussein", "Social media design, brand identity, logos and print design by Youssef Hussein.", "design", design_main, False),
-    "about.html": ("about", "About Youssef Hussein", "Youssef Hussein, AI ads creator and graphic designer based in Egypt: profile, experience and how I work.", "about", about_main, False),
+    "index.html": (AI, "home", "Youssef Hussein | AI Ads Creator", "AI video ads, AI UGC ads and AI product photography made from your real product photos.", "", profile_home(AI), True),
+    "about.html": (AI, "about", "About Youssef Hussein | AI Ads Creator", "Youssef Hussein, AI ads creator based in Egypt: profile, experience and how I work.", "about", about(AI), False),
+    "design.html": (DE, "home", "Youssef Hussein | Graphic Designer", "Social media design, brand identity, logos and print design by Youssef Hussein.", "design", profile_home(DE), True),
+    "design-about.html": (DE, "about", "About Youssef Hussein | Graphic Designer", "Youssef Hussein, graphic designer based in Egypt: profile, experience and how I work.", "design-about", about(DE), False),
 }
 
-for name, (cur, title, desc, path, main, intro) in PAGES.items():
-    en = page(cur, title, desc, path, main, intro)
+for name, (P, cur, title, desc, path, main, intro) in PAGES.items():
+    en = page(P, cur, title, desc, path, main, intro)
     (ROOT / name).write_text(en.replace("@@LANGSW@@", langsw(True, "ar/" + name)))
-    a = ar.translate(en, STATEMENT, STATEMENT_AR, None)
+    a = ar.translate(en, statement(P["statement"]), statement(P["statement_ar"]), None)
     a = a.replace("@@LANGSW@@", langsw(False, "../" + name))
     a = a.replace(f'href="{SITE}{path}">\n<link rel="alternate" hreflang="en"', f'href="{SITE}ar/{path}">\n<link rel="alternate" hreflang="en"', 1)
     a = ar.arabic_whatsapp(a)

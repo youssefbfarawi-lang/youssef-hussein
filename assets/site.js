@@ -324,9 +324,16 @@
     powerpoint: "لتصميم العروض التقديمية"
   };
   if (AR) APPS.forEach(a => { if (APPS_AR[a[0]]) a[2] = APPS_AR[a[0]]; });
+  const APP_SETS = {
+    ai: ["higgsfield", "magnific", "flow", "premiere", "aftereffects"],
+    design: ["photoshop", "illustrator", "indesign", "aftereffects"]
+  };
   $$("[data-ticker]").forEach(box => {
     const track = $(".track", box);
-    const one = (hidden) => APPS.map(([k, n, d]) =>
+    const own = APPS.filter(a => (APP_SETS[box.dataset.ticker] || [a[0]]).includes(a[0]));
+    /* short lists are repeated so one round is always wider than the strip */
+    const list = Array.from({ length: Math.max(1, Math.ceil(9 / own.length)) }, () => own).flat();
+    const one = (dup) => list.map(([k, n, d], i) => [k, n, d, dup || i >= own.length]).map(([k, n, d, hidden]) =>
       `<div class="app" ${hidden ? 'aria-hidden="true"' : 'tabindex="0"'}><img src="${BASE}img/icon-${k}.png" alt="${hidden ? "" : n}" width="58" height="58" loading="lazy"><div class="tip"><strong>${n}</strong><span>${d}</span></div></div>`).join("");
     track.innerHTML = one(false) + one(true) + one(true);
     let x = 0, last = performance.now(), speed = 1, target = 1;
