@@ -583,3 +583,4 @@ RAW += [
  ("<b>I make AI ads and I design brands.</b><br>With AI, I turn product photos into <b>video ads</b>, <b>UGC-style ads</b> and <b>product images</b>. As a graphic designer, I create <b>social media posts</b>, <b>logos</b>, <b>brand identities</b> and <b>print</b>.<br>I do both every day, and each one helps the other: the design keeps the ads true to your brand, and the ads give your designs movement.",
   "<b>أصنع إعلانات بالذكاء الاصطناعي وأصمم للعلامات التجارية.</b><br>بالذكاء الاصطناعي أحوّل صور المنتجات إلى <b>إعلانات فيديو</b> و<b>إعلانات بأسلوب UGC</b> و<b>صور منتجات</b>. وكمصمم جرافيك أصنع <b>بوستات السوشيال ميديا</b> و<b>الشعارات</b> و<b>الهويات البصرية</b> و<b>المطبوعات</b>.<br>أعمل في الاثنين كل يوم، وكل واحد يخدم الآخر: التصميم يحافظ على هوية علامتك في الإعلانات، والإعلانات تعطي تصميماتك حركة."),
 ]
+T.update({"Skin cream": "كريم للبشرة", "Fitness band": "سوار رياضي", "Restaurant tour": "جولة في مطعم", "Shop tour": "جولة في محل"})

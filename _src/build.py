@@ -155,13 +155,17 @@ AI_WORK = [
     ("ai-skincare", "h", "Luxury skincare", "AI video ad"),
     ("ai-earbuds", "h", "Wireless earbuds", "AI video ad"),
     ("ai-perfume", "v", "Arabian perfume", "AI video ad"),
-    ("ai-oud-perfume", "v", "Oud perfume", "AI video ad"),
+    ("ai-ugc-cream", "v", "Skin cream", "AI UGC ad"),
     ("ai-soda", "v", "Soda drink", "AI video ad"),
-    ("ai-headphones", "v", "Headphones", "AI video ad"),
+    ("ai-ugc-band", "v", "Fitness band", "AI UGC ad"),
     ("ai-ugc-app", "v", "Health app", "AI UGC ad"),
+    ("ai-oud-perfume", "v", "Oud perfume", "AI video ad"),
+    ("ai-ugc-restaurant", "v", "Restaurant tour", "AI UGC ad"),
+    ("ai-headphones", "v", "Headphones", "AI video ad"),
     ("ai-mascara", "v", "Luxury mascara", "AI video ad"),
-    ("ai-ugc-tumbler", "v", "Tumbler cup", "AI UGC ad"),
+    ("ai-ugc-shop", "v", "Shop tour", "AI UGC ad"),
     ("ai-mouse", "v", "Gaming mouse", "AI video ad"),
+    ("ai-ugc-tumbler", "v", "Tumbler cup", "AI UGC ad"),
 ]
 
 
