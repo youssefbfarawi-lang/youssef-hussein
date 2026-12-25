@@ -224,6 +224,40 @@
     if (!$(".txt", c)) { const t = document.createElement("span"); t.className = "txt"; t.textContent = c.textContent; c.textContent = ""; c.appendChild(t); }
   });
 
+  /* ---------- work videos: silent preview in view (larger screens), full player with sound on tap ---------- */
+  const vids = $$(".wk.vid");
+  if (vids.length) {
+    const wide = matchMedia("(min-width: 761px)").matches;
+    const save = navigator.connection && navigator.connection.saveData;
+    const load = v => { if (!v.src) { v.src = v.dataset.src; } };
+    if (wide && !reduce && !save && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        const v = e.target.querySelector("video"), card = e.target;
+        if (e.isIntersecting) { load(v); v.play().then(() => card.classList.add("playing")).catch(() => {}); }
+        else { v.pause(); card.classList.remove("playing"); }
+      }), { threshold: 0.55 });
+      vids.forEach(c => io.observe(c));
+    }
+    const box = document.createElement("div");
+    box.className = "vbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+    box.innerHTML = `<button class="vbox-x" type="button" aria-label="${AR ? "إغلاق الفيديو" : "Close video"}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="vbox-in"><video controls playsinline></video><p class="vbox-cap"></p></div>`;
+    document.body.appendChild(box);
+    const bv = box.querySelector("video"), cap = box.querySelector(".vbox-cap"), x = box.querySelector(".vbox-x");
+    let last = null;
+    const close = () => { box.classList.remove("open"); doc.classList.remove("vbox-lock"); bv.pause(); bv.removeAttribute("src"); bv.load(); if (last) last.focus(); };
+    vids.forEach(c => c.addEventListener("click", () => {
+      last = c;
+      vids.forEach(o => { const v = o.querySelector("video"); if (!v.paused) v.pause(); o.classList.remove("playing"); });
+      bv.src = c.dataset.video; bv.muted = false; cap.textContent = c.dataset.title || "";
+      box.setAttribute("aria-label", c.dataset.title || "");
+      box.classList.add("open"); doc.classList.add("vbox-lock");
+      bv.play().catch(() => {}); x.focus();
+    }));
+    x.addEventListener("click", close);
+    box.addEventListener("click", e => { if (e.target === box) close(); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && box.classList.contains("open")) close(); });
+  }
+
   /* ---------- typewriter (type 90ms, delete 55ms, pause 950ms) ---------- */
   $$("[data-type]").forEach(el => {
     const words = el.dataset.type.split("|");

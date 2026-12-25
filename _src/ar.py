@@ -303,3 +303,27 @@ def arabic_whatsapp(page):
             return m.group(0)
         return "?text=" + _u.quote(out)
     return re.sub(r"\?text=([^\"']+)", sub, page)
+T.update({
+ "Luxury skincare": "عناية فاخرة بالبشرة", "Wireless earbuds": "سماعات لاسلكية", "Arabian perfume": "عطر عربي",
+ "Soda drink": "مشروب غازي", "Headphones": "سماعات رأس", "Health app": "تطبيق صحي", "Luxury mascara": "ماسكرا فاخرة",
+ "Tumbler cup": "كوب حراري", "Gaming mouse": "ماوس ألعاب",
+ "AI video ad": "إعلان فيديو بالذكاء الاصطناعي", "AI UGC ad": "إعلان UGC بالذكاء الاصطناعي",
+})
+for _en, _ar in list(T.items()):
+    pass
+_KINDS = {"AI video ad": "إعلان فيديو بالذكاء الاصطناعي", "AI UGC ad": "إعلان UGC بالذكاء الاصطناعي"}
+def _combo_attr(page):
+    """aria-label 'Product, kind' and data-title on the video cards."""
+    def sub(m):
+        name, val = m.group(1), m.group(2)
+        if ", " in val:
+            a, b = val.split(", ", 1)
+            if a in T and b in _KINDS:
+                return f'{name}="{T[a]}، {_KINDS[b]}"'
+        if name == "data-title" and val in T:
+            return f'{name}="{T[val]}"'
+        return m.group(0)
+    return re.sub(r'\b(aria-label|data-title)="([^"]*)"', sub, page)
+_old_translate = translate
+def translate(page, statement_en, statement_ar, lang_href_en):
+    return _combo_attr(_old_translate(page, statement_en, statement_ar, lang_href_en))

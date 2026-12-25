@@ -143,6 +143,35 @@ def work_grid(kind, items, link, link_label):
     return f'<div class="wk-grid {kind}">{cells}</div>'
 
 
+PLAY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>'
+
+# AI work: (file stem, orientation, product, type)
+AI_WORK = [
+    ("ai-skincare", "h", "Luxury skincare", "AI video ad"),
+    ("ai-earbuds", "h", "Wireless earbuds", "AI video ad"),
+    ("ai-perfume", "v", "Arabian perfume", "AI video ad"),
+    ("ai-soda", "v", "Soda drink", "AI video ad"),
+    ("ai-headphones", "v", "Headphones", "AI video ad"),
+    ("ai-ugc-app", "v", "Health app", "AI UGC ad"),
+    ("ai-mascara", "v", "Luxury mascara", "AI video ad"),
+    ("ai-ugc-tumbler", "v", "Tumbler cup", "AI UGC ad"),
+    ("ai-mouse", "v", "Gaming mouse", "AI video ad"),
+]
+
+
+def video_grid(items):
+    def cell(i, stem, o, title, kind):
+        return (f'<button class="wk vid {o} rv" style="--rd:{(i % 4) * 0.06:.2f}s" type="button" data-video="assets/work/{stem}.mp4" data-title="{title}" aria-label="{title}, {kind}">'
+                f'<span class="wk-media"><video muted loop playsinline preload="none" poster="assets/work/{stem}.jpg" data-src="assets/work/{stem}.mp4"></video>'
+                f'<span class="wk-play" aria-hidden="true">{PLAY}</span></span>'
+                f'<span class="wk-cap"><b>{title}</b><small>{kind}</small></span></button>')
+    hs = [x for x in items if x[1] == "h"]
+    vs = [x for x in items if x[1] == "v"]
+    h = "".join(cell(i, *x) for i, x in enumerate(hs))
+    v = "".join(cell(i, *x) for i, x in enumerate(vs))
+    return f'<div class="wk-videos"><div class="wk-row-h">{h}</div><div class="wk-row-v">{v}</div></div>'
+
+
 def chips(items):
     return '<div class="skills tools">' + "".join(
         f'<span data-split style="--sd:{i * 0.03:.2f}s">{t}</span>' for i, t in enumerate(items)) + "</div>"
@@ -184,7 +213,7 @@ ai_main = "<main>\n" + "\n".join([
               "Cinematic product ads, UGC-style ads and product photos, made with AI from your real product photos.",
               "Start a project", wa("Hi Youssef, I want an AI ad for my product"), "See the work"),
     f'<section class="block gut" id="work"><div class="wrap">\n  {eyebrow_head("Selected work", "Recent AI ads")}\n  '
-    + work_grid("ai", ["AI Video Ad", "AI UGC Ad", "AI Video Ad", "Product Photography", "AI Video Ad", "AI UGC Ad"], INSTA, "Watch on Instagram")
+    + video_grid(AI_WORK)
     + f'\n  <div class="wk-more rv"><a class="pill g" href="{INSTA}" {EXT}><span>More on Instagram</span><span class="arr">{ARROW}</span></a></div>\n</div></section>',
     f'<section class="services" id="services">\n  {eyebrow_head("Services", "What I can make for you", "Pick a service and send me a message. I reply on WhatsApp.")}\n  {service_cards(ai_cards, "ai")}\n</section>',
     f'<section class="block gut" id="tools"><div class="wrap">\n  <h2 class="h-sec" data-split data-sb>AI tools I use</h2>\n  '
@@ -227,6 +256,7 @@ for name, (cur, title, desc, path, main, intro) in PAGES.items():
     a = a.replace("@@LANGSW@@", langsw(False, "../" + name))
     a = a.replace(f'href="{SITE}{path}">\n<link rel="alternate" hreflang="en"', f'href="{SITE}ar/{path}">\n<link rel="alternate" hreflang="en"', 1)
     a = ar.arabic_whatsapp(a)
+    a = re.sub(r'(data-video|poster|data-src)="assets/', r'\1="../assets/', a)
     (ROOT / "ar" / name).write_text(a)
     left = ar.leftovers(a)
     if left:
