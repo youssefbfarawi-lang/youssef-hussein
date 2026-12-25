@@ -237,7 +237,7 @@ def hero(P):
     h = re.sub(r'(<p class="lede"[^>]*>).*?</p>', lambda m: m.group(1) + P["lede"] + "</p>", h, flags=re.S)
     SECOND = '<a class="obtn" href="#work">See the work</a>' if P.get("work", True) else '<a class="obtn" href="#services">See my services</a>'
     row = (f'<div class="cta-row rv" style="--rd:.8s"><a class="gbtn {P["glow"]}" href="{wa(P["wa"])}" {EXT}><span class="halo"></span>Start a project</a>'
-           f'{SECOND}<button class="obtn" type="button" data-cv aria-haspopup="dialog">My CV</button></div>\n')
+           f'<button class="obtn" type="button" data-cv aria-haspopup="dialog">My CV</button>{SECOND}</div>\n')
     h = re.sub(r'<div class="cta-row rv".*?</div>\n', lambda m: row, h, count=1, flags=re.S)
     return h.replace("data-ticker", f'data-ticker="{P["key"]}"')
 
