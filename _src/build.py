@@ -268,8 +268,8 @@ def faq(P):
 
 def ending(P):
     """Contact card and footer in one: the blue ribbons run to the very end of the page."""
-    if P["social"] == ["WhatsApp"]:  # the main button already opens WhatsApp, so the footer shows one LinkedIn pill
-        soc = f'<a class="solo" href="{URL["LinkedIn"]}" {EXT}>{SVG["LinkedIn"]}<span>LinkedIn</span></a>'
+    if P["social"] == ["WhatsApp"]:  # no social links here; the main button already opens WhatsApp
+        soc = ""
     else:
         soc = "".join(f'<a href="{URL[n]}" {EXT} aria-label="{n}">{SVG[n]}</a>' for n in P["social"])
     return f"""<footer class="cta end rv" style="--ry:40px" aria-label="Contact">
@@ -279,7 +279,7 @@ def ending(P):
   <div class="rv" style="--rd:.5s;--ry:10px"><a class="gbtn b go" href="{wa(P["wa"])}" {EXT}><span class="halo"></span>Let's Go</a></div>
   <div class="end-foot">
     <p class="legal">© <span data-year>2026</span> Youssef Hussein</p>
-    <div class="socials">{soc}</div>
+    {f'<div class="socials">{soc}</div>' if soc else "<span></span>"}
     {UP}
     <nav class="pages" aria-label="Pages">{"".join(f'<a href="{h}">{t}</a>' for h, t in ROW)}</nav>
   </div>
