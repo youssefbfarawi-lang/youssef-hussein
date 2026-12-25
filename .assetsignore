@@ -4,3 +4,4 @@ wrangler.jsonc
 .assetsignore
 .nojekyll
 README.md
+_src
