@@ -798,3 +798,18 @@ html.vbox-lock,html.vbox-lock body{overflow:hidden}
 @media (max-width:980px){.wk-row-v .wk.vid{flex-basis:calc((100% - 28px)/3)}}
 @media (max-width:760px){.wk-row-v .wk.vid{flex-basis:calc((100% - 10px)/2)}}
 html[dir="rtl"] .wk.vid .wk-play svg{transform:none}
+/* "More on Instagram / Behance": glass pill in the site's style */
+.more-btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 7px 0 20px;border-radius:999px;color:#fff;text-decoration:none;
+  font-family:var(--f-han);font-size:16px;letter-spacing:-.16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .45s var(--spring),box-shadow .35s,background .35s}
+.more-btn .mb-ic{display:grid;place-items:center;color:rgba(255,255,255,.8)}
+.more-btn .arr{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;margin-inline-start:6px;transition:transform .45s var(--spring)}
+.more-btn.ai .arr{background:var(--leaf);box-shadow:0 0 18px rgba(49,238,51,.35)}
+.more-btn.design .arr{background:var(--orchid);box-shadow:0 0 18px rgba(203,60,255,.35)}
+.more-btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
+.more-btn:hover .arr{transform:rotate(45deg)}
+.more-btn:focus-visible{outline:2px solid #8ea2ff;outline-offset:4px}
+.more-btn:active{transform:scale(.97)}
+html[dir="rtl"] .more-btn{padding:0 20px 0 7px}
+html[dir="rtl"] .more-btn .arr svg{transform:scaleX(-1)}
+html[dir="rtl"] .more-btn:hover .arr{transform:rotate(-45deg)}

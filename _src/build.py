@@ -150,6 +150,7 @@ AI_WORK = [
     ("ai-skincare", "h", "Luxury skincare", "AI video ad"),
     ("ai-earbuds", "h", "Wireless earbuds", "AI video ad"),
     ("ai-perfume", "v", "Arabian perfume", "AI video ad"),
+    ("ai-oud-perfume", "v", "Oud perfume", "AI video ad"),
     ("ai-soda", "v", "Soda drink", "AI video ad"),
     ("ai-headphones", "v", "Headphones", "AI video ad"),
     ("ai-ugc-app", "v", "Health app", "AI UGC ad"),
@@ -214,7 +215,7 @@ ai_main = "<main>\n" + "\n".join([
               "Start a project", wa("Hi Youssef, I want an AI ad for my product"), "See the work"),
     f'<section class="block gut" id="work"><div class="wrap">\n  {eyebrow_head("Selected work", "Recent AI ads")}\n  '
     + video_grid(AI_WORK)
-    + f'\n  <div class="wk-more rv"><a class="pill g" href="{INSTA}" {EXT}><span>More on Instagram</span><span class="arr">{ARROW}</span></a></div>\n</div></section>',
+    + f'\n  <div class="wk-more rv"><a class="more-btn ai" href="{INSTA}" {EXT}><span class="mb-ic"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="128" r="40"/><rect x="32" y="32" width="192" height="192" rx="48"/><circle cx="180" cy="76" r="6" fill="currentColor"/></svg></span><span class="mb-t">More on Instagram</span><span class="arr">{ARROW}</span></a></div>\n</div></section>',
     f'<section class="services" id="services">\n  {eyebrow_head("Services", "What I can make for you", "Pick a service and send me a message. I reply on WhatsApp.")}\n  {service_cards(ai_cards, "ai")}\n</section>',
     f'<section class="block gut" id="tools"><div class="wrap">\n  <h2 class="h-sec" data-split data-sb>AI tools I use</h2>\n  '
     + chips(["Higgsfield", "Magnific", "Google Flow", "Nano Banana Pro", "Seedance 2.0", "Kling", "Seedream", "Midjourney", "Adobe Premiere Pro"]) + "\n</div></section>",
@@ -233,7 +234,7 @@ design_main = "<main>\n" + "\n".join([
               "Start a project", wa("Hi Youssef, I need a design for my brand"), "See the work"),
     f'<section class="block gut" id="work"><div class="wrap">\n  {eyebrow_head("Selected work", "Recent design work")}\n  '
     + work_grid("design", ["Social Media Design", "Brand Identity", "Social Media Design", "Logo Design", "Print Design", "Social Media Design"], BEHANCE, "View on Behance")
-    + f'\n  <div class="wk-more rv"><a class="pill m" href="{BEHANCE}" {EXT}><span>More on Behance</span><span class="arr">{ARROW}</span></a></div>\n</div></section>',
+    + f'\n  <div class="wk-more rv"><a class="more-btn design" href="{BEHANCE}" {EXT}><span class="mb-ic"><svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M160 80h56M24 72h68a32 32 0 0 1 0 64H24zM24 136h80a32 32 0 0 1 0 64H24zM152 160h80a40 40 0 1 0-12 28.6"/></svg></span><span class="mb-t">More on Behance</span><span class="arr">{ARROW}</span></a></div>\n</div></section>',
     f'<section class="services" id="services">\n  {eyebrow_head("Services", "What I can design for you", "Pick a service and send me a message. I reply on WhatsApp.")}\n  {service_cards(design_cards, "design")}\n</section>',
     f'<section class="block gut" id="tools"><div class="wrap">\n  <h2 class="h-sec" data-split data-sb>Design tools I use</h2>\n  '
     + chips(["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Adobe After Effects"]) + "\n</div></section>",

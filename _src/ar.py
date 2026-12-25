@@ -306,7 +306,7 @@ def arabic_whatsapp(page):
 T.update({
  "Luxury skincare": "عناية فاخرة بالبشرة", "Wireless earbuds": "سماعات لاسلكية", "Arabian perfume": "عطر عربي",
  "Soda drink": "مشروب غازي", "Headphones": "سماعات رأس", "Health app": "تطبيق صحي", "Luxury mascara": "ماسكرا فاخرة",
- "Tumbler cup": "كوب حراري", "Gaming mouse": "ماوس ألعاب",
+ "Tumbler cup": "كوب حراري", "Oud perfume": "عطر عود", "Gaming mouse": "ماوس ألعاب",
  "AI video ad": "إعلان فيديو بالذكاء الاصطناعي", "AI UGC ad": "إعلان UGC بالذكاء الاصطناعي",
 })
 for _en, _ar in list(T.items()):
