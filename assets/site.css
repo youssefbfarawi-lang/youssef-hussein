@@ -873,3 +873,4 @@ html[dir="rtl"] .dz-go .arr svg{transform:scaleX(-1)}
   .cta.end::before{background:radial-gradient(300px 240px at 50% 210px,rgba(38,72,232,.88) 0,rgba(38,72,232,.62) 50%,transparent 100%),linear-gradient(transparent 50%,rgba(26,52,196,.75) 100%)}
   .end-foot{margin-top:66px}
 }
+.end-foot .legal{padding:7px 16px;border-radius:999px;background:rgba(24,48,186,.88)}
