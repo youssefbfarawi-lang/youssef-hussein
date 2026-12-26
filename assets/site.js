@@ -764,4 +764,46 @@ void main(){
 
   /* ---------- footer year ---------- */
   $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
+
+  /* ---------- private list: 5 taps on the © line, then the password (the list itself is encrypted) ---------- */
+  const legal = $(".end-pill .legal"), foot = $(".end-foot");
+  if (legal && foot && window.crypto && crypto.subtle) {
+    const BOX = "Ha7hiPbhsZfKtgQV68VFWw==.qY5XWBascwLRW4ti.Ixc0x3qZAmCWiSpf2XV7+kWkUYBdLZ0ZHq5P2yUpF0Lc9xARKIIzIBcFOTjJ331KbFrBWismb10D/INPTzCzMuf0im1UBF3NCkSZHSU8AcPC+tIHBApX+0q6t+t6PtCm1l4vKUC5hSpRePBApYbeFYQnv5XhrsOGVZJSpVZ2QxArSoR4hyqD3TGZ/MUlo6A8dgbn4xV78GgpWeUpqxgo6wbznsekerfemYo=";
+    const raw = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+    const read = () => { try { return localStorage.getItem("yh-k"); } catch (_) { return null; } };
+    const save = v => { try { v ? localStorage.setItem("yh-k", v) : localStorage.removeItem("yh-k"); } catch (_) {} };
+    const unlock = async word => {
+      const [salt, iv, data] = BOX.split(".").map(raw), enc = new TextEncoder();
+      const base = await crypto.subtle.importKey("raw", enc.encode(word), "PBKDF2", false, ["deriveKey"]);
+      const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data)));
+    };
+    const row = () => { const n = document.createElement("div"); n.className = "pages"; foot.append(n); return n; };
+    const show = (n, list) => {
+      const ar = document.documentElement.lang === "ar" ? "/ar/" : "/";
+      n.replaceChildren(...list.map(([href, name]) => { const a = document.createElement("a"); a.href = ar + href; a.textContent = name; a.dir = "ltr"; return a; }));
+      n.scrollIntoView({ block: "nearest" });
+    };
+    const ask = () => {
+      const n = row(), f = document.createElement("form"), i = document.createElement("input");
+      i.type = "password"; i.autocomplete = "off"; i.setAttribute("aria-label", "Password"); i.dir = "ltr";
+      f.append(i); n.append(f); i.focus();
+      f.addEventListener("submit", async e => {
+        e.preventDefault();
+        const word = i.value.trim().toLowerCase();
+        try { show(n, await unlock(word)); save(word); } catch (_) { i.value = ""; n.remove(); }
+      });
+    };
+    let taps = 0, last = 0;
+    legal.addEventListener("click", async e => {
+      taps = e.timeStamp - last < 1500 ? taps + 1 : 1; last = e.timeStamp;
+      if (taps < 5) return;
+      taps = 0;
+      const open = $(".pages", foot);
+      if (open) { open.remove(); return; }
+      const word = read();
+      if (!word) { ask(); return; }
+      try { const list = await unlock(word); show(row(), list); } catch (_) { save(""); ask(); }
+    });
+  }
 })();

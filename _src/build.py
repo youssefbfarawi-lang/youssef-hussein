@@ -1,7 +1,7 @@
 """Builds the site pages from the saved templates in this folder.
 
 Separate profiles. The only link between them is the tiny row of page names
-at the very bottom (pages_row), which is there for Youssef himself:
+in a list only Youssef can open (see "private list" in assets/site.js):
   AI ads:          ai.html, ai-about.html
   Graphic design:  design.html, design-about.html
   Both together:   index.html, about.html  (the main domain)
@@ -116,6 +116,8 @@ def head(title, desc, path):
                f'<link rel="canonical" href="{SITE}{path}">\n<link rel="alternate" hreflang="en" href="{SITE}{path}">\n'
                f'<link rel="alternate" hreflang="ar" href="{SITE}ar/{path}">\n', h)
     h = h.replace("family=Inter:wght@400;500", "family=Inter:wght@300;400;500")
+    if path not in ("", "about"):  # only the main profile may appear in search engines
+        h = h.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1)
     h = re.sub(r'assets/site\.css\?v=\w+', f"assets/site.css?v={ver('assets/site.css')}", h)
     return h
 
@@ -223,7 +225,6 @@ from profiles import PROFILES  # noqa: E402
 from profiles_more import MORE  # noqa: E402
 from profile_both import BOTH  # noqa: E402
 PROFILES = {**PROFILES, **MORE, **BOTH}
-ROW = [("./", "AI + Design"), ("ai.html", "AI Ads"), ("design.html", "Design"), ("video-editing.html", "Video Editing"), ("social-media.html", "Social Media"), ("media-buying.html", "Media Buying")]
 
 
 def statement(rows):
@@ -283,7 +284,6 @@ def ending(P):
     {f'<div class="socials">{soc}</div>' if soc else ""}
     <div class="end-pill"><p class="legal">© <span data-year>2026</span> Youssef Hussein</p>
     {UP}</div>
-    <nav class="pages" aria-label="Pages">{"".join(f'<a href="{h}">{t}</a>' for h, t in ROW)}</nav>
   </div>
 </footer>"""
 
