@@ -1,7 +1,7 @@
 """Builds the site pages from the saved templates in this folder.
 
 Separate profiles. The only link between them is the tiny row of page names
-in a list only Youssef can open (see "private list" in assets/site.js):
+on a page only Youssef opens (hub.html, see "private door" in assets/site.js):
   AI ads:          ai.html, ai-about.html
   Graphic design:  design.html, design-about.html
   Both together:   index.html, about.html  (the main domain)
@@ -401,4 +401,13 @@ for name, (P, cur, title, desc, path, main, intro) in PAGES.items():
     left = ar.leftovers(a)
     if left:
         print("untranslated in ar/" + name + ":", left)
+# the private chooser: an empty page, filled by site.js after the password
+for name, lang in (("hub.html", "en"), ("ar/hub.html", "ar")):
+    src = (ROOT / lang / "ai.html" if lang == "ar" else ROOT / "ai.html").read_text()
+    h = src[: src.index("<body")]
+    h = re.sub(r'<link rel="canonical"[^>]*>\n|<link rel="alternate"[^>]*>\n|<meta name="description"[^>]*>\n|<link rel="preload" as="image"[^>]*>\n', "", h)
+    h = re.sub(r'<meta (?:property="og:|name="twitter:)[^>]*>\n?', "", h)
+    h = re.sub(r"<title>.*?</title>", "<title>يوسف حسين</title>" if lang == "ar" else "<title>Youssef Hussein</title>", h)
+    js = re.search(r'<script src="[^"]*site\.js[^"]*"></script>', src).group(0)
+    (ROOT / name).write_text(h + f'<body data-palette="home">\n{STAGE}<main class="hub" id="hub"></main>\n{js}\n</body>\n</html>\n')
 print("built")

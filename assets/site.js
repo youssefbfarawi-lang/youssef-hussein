@@ -765,45 +765,64 @@ void main(){
   /* ---------- footer year ---------- */
   $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 
-  /* ---------- private list: 5 taps on the © line, then the password (the list itself is encrypted) ---------- */
-  const legal = $(".end-pill .legal"), foot = $(".end-foot");
-  if (legal && foot && window.crypto && crypto.subtle) {
-    const BOX = "Ha7hiPbhsZfKtgQV68VFWw==.qY5XWBascwLRW4ti.Ixc0x3qZAmCWiSpf2XV7+kWkUYBdLZ0ZHq5P2yUpF0Lc9xARKIIzIBcFOTjJ331KbFrBWismb10D/INPTzCzMuf0im1UBF3NCkSZHSU8AcPC+tIHBApX+0q6t+t6PtCm1l4vKUC5hSpRePBApYbeFYQnv5XhrsOGVZJSpVZ2QxArSoR4hyqD3TGZ/MUlo6A8dgbn4xV78GgpWeUpqxgo6wbznsekerfemYo=";
+  /* ---------- private door: 5 taps on the © line, then the password, opens hub.html (its content is encrypted) ---------- */
+  const legal = $(".end-pill .legal"), foot = $(".end-foot"), hub = $("#hub");
+  if ((legal || hub) && window.crypto && crypto.subtle) {
+    const BOX = "Eioj5Sfv429xConIDcqnnA==.Va4I0x7+lC8Khcu8.Ko2/h3IYS9vszyVC4r4eFRYq+d6tQcCMRTjGBS722fb441rcEsOU0Gcua7FbqOaG//ZlBMr8+kwwH1utPKK6dFjJS/jau6k700wvdheukHSm/fZ9TN51InGyuopDkrjsvaZP+LptVL+CFaKjjOTnwxxbv94V8ENMISpTHog6TxK2rcoM9sZK645WKdBevv4pUml8sM+wRtomOjczs058jjtqKv7Upuj48KPGwclgKYogWSgdF4iqgHFFm1adSLxVDv97P1DichSq4P27EEKsCPuydTwx9jbzMji/ElfL+BGz0UJV6RazTJ59aRRns371pRS4RDwFQt8Tu6qbFCJclsdVv4wVFiwC2S0qIpdr5VbtQuqGubqyAErDoQjSDidVUOj5xtg50tHrF+eJXf8du+ngL0OfRjVceBR9uYUFqeU950OAfdpkRT1vH1b28gBy2ou+e3bC8hsGranOvGzQoPXkP0oHGWJv8We4760RLRXfBoKnQo1qNJF7Gc14ddapcebBpjcNvoF4boT7jDvreXyxFL780zAL387yg387jPz2tb2NVp2xfw2z5pFwSawdsCvd8eVwIvofuHnWZZSVQ49aly/xXHPAxEMnsw8xyhzCx0mWTnBvM7gFaby46zJoAPhqmuU77pajw+ZesSYzNp3XvTPyI2j3FxvEx7I61++Jre1HQDnPcfXmuFXkvarOEKgHDQgZPe0pfOn6ST0+D7eK2RPokSEL0DLdfSjmRgIlkd8a5l4Bb0o4cq3Oj8AY12jd6SLoCZabANOAoazPJguo4kluvz/6rf9nH0m0jp7MQW/vML5gruwHCbXxLcAISPWK7ZD4XvNtiIdrqsJ1qCuvuKQHKiK4sFimDeDHOLFAYLruqcKDQVRfHmwltzYX32Igc7pZ83LJyM7Dle70BVcLW7Nbxl1jPMAA/HTXddC8NgJLfajW2dGowJQ0Q5bYJpaechYKcwG5mgrEgTsAYSXuZQL5yWsOSUWU+SSv/4jRnFBtYMGgpdcRH99fFe4I+o/YcrIflWCGKfAlN8WhLMVxPOtGfiTRvQbeAvqy/EXPn94NRX1Y4mBGVblWYg2wbHlGYEKhBXa/Wm2XzQgnioJ+eD4Cqak3omv1Tqx4m61PjtYn2ZA4UEQV55nN01rAH4cPg3zozR2niKQHvawTyl/7cdAa8M8OZIQwdd1P0DqnQ4buaOnM0/+iCwaTcni7CrX4trI75DxH6OCIEMPTQ7BVwtw+RKg2feKrAaD34ntQviizrvNx4/ffSG+/4VM5X1B+GrvYD+S8XlCAyzflUPiKNmBs/2ix9FSn4RSZCslyvWaX8voogEam0qibZ/u0Rs38l1h3xycR7QJ7YIU89EAnExe0NiThf5HeZxisaql3Kv6J9fQZ8c5iIR9Jr3zt1HwEtBZKc6cwgbJTUOWf1HfO1svllRCEdGsIV4PEuYxN7iX1QOX2zw7b7JFzmEjyoHTFL6znmhYpTIarLHQ6mFo79OnM42xYg6vEMQ7HSZRyGmUOYGxetbQA6HboQWAmxKndrd6mNtnxFKfHN/jTf0unYyuBoCpV53PvcA/Bircf/+iW7DWKkjCyjHAiI/tFwWFF6+pMs8LI4fTdXz4ZFTX8h4C+3+mhB6tpBztfo7Y5eKntpQx7/0k4+SRe+wj549vBpz+bS4hTce3/j4nXtmQRcXBLTjYms5qGWCWZhJzzLb6o3wlL7ebVxzYR";
     const raw = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+    const isAr = document.documentElement.lang === "ar";
     const read = () => { try { return localStorage.getItem("yh-k"); } catch (_) { return null; } };
     const save = v => { try { v ? localStorage.setItem("yh-k", v) : localStorage.removeItem("yh-k"); } catch (_) {} };
     const unlock = async word => {
-      const [salt, iv, data] = BOX.split(".").map(raw), enc = new TextEncoder();
-      const base = await crypto.subtle.importKey("raw", enc.encode(word), "PBKDF2", false, ["deriveKey"]);
+      const [salt, iv, data] = BOX.split(".").map(raw);
+      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(word), "PBKDF2", false, ["deriveKey"]);
       const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
       return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data)));
     };
-    const row = () => { const n = document.createElement("div"); n.className = "pages"; foot.append(n); return n; };
-    const show = (n, list) => {
-      const ar = document.documentElement.lang === "ar" ? "/ar/" : "/";
-      n.replaceChildren(...list.map(([href, name]) => { const a = document.createElement("a"); a.href = ar + href; a.textContent = name; a.dir = "ltr"; return a; }));
-      n.scrollIntoView({ block: "nearest" });
-    };
-    const ask = () => {
-      const n = row(), f = document.createElement("form"), i = document.createElement("input");
-      i.type = "password"; i.autocomplete = "off"; i.setAttribute("aria-label", "Password"); i.dir = "ltr";
-      f.append(i); n.append(f); i.focus();
+    const ask = (box, done, fail) => {
+      const f = document.createElement("form"), i = document.createElement("input");
+      f.className = "pin"; i.type = "password"; i.inputMode = "numeric"; i.autocomplete = "off"; i.dir = "ltr";
+      i.setAttribute("aria-label", isAr ? "كلمة السر" : "Password");
+      f.append(i); box.append(f); i.focus();
       f.addEventListener("submit", async e => {
         e.preventDefault();
-        const word = i.value.trim().toLowerCase();
-        try { show(n, await unlock(word)); save(word); } catch (_) { i.value = ""; n.remove(); }
+        // Arabic keyboards type ١٢٣
+        const word = i.value.trim().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+        try { const d = await unlock(word); save(word); done(d, f); }
+        catch (_) { i.value = ""; fail && fail(f); }
       });
     };
-    let taps = 0, last = 0;
-    legal.addEventListener("click", async e => {
-      taps = e.timeStamp - last < 1500 ? taps + 1 : 1; last = e.timeStamp;
-      if (taps < 5) return;
-      taps = 0;
-      const open = $(".pages", foot);
-      if (open) { open.remove(); return; }
-      const word = read();
-      if (!word) { ask(); return; }
-      try { const list = await unlock(word); show(row(), list); } catch (_) { save(""); ask(); }
-    });
+    if (hub) {
+      const show = (d, f) => {
+        if (f) f.remove();
+        const L = isAr ? "ar" : "en", dir = isAr ? "/ar/" : "/";
+        const h = document.createElement("h1"); h.textContent = d.ask[L];
+        const g = document.createElement("div"); g.className = "hub-grid";
+        d.list.forEach(([path, en, ar, tint, icon], n) => {
+          const a = document.createElement("a"), t = document.createElement("span"), b = document.createElement("b"), s = document.createElement("small"), ic = document.createElement("i");
+          a.href = dir + path; a.style.setProperty("--tint", tint); a.style.setProperty("--n", n);
+          ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + "</svg>";
+          s.textContent = d.me[L]; b.textContent = isAr ? ar : en;
+          t.append(s, b); a.append(ic, t); g.append(a);
+        });
+        hub.append(h, g);
+      };
+      const word = read(), open = () => ask(hub, show);
+      word ? unlock(word).then(d => show(d), () => { save(""); open(); }) : open();
+    }
+    if (legal) {
+      let taps = 0, last = 0;
+      const go = () => { location.href = isAr ? "/ar/hub" : "/hub"; };
+      legal.addEventListener("click", async e => {
+        taps = e.timeStamp - last < 1500 ? taps + 1 : 1; last = e.timeStamp;
+        if (taps < 5) return;
+        taps = 0;
+        const open = $(".pin", foot);
+        if (open) { open.remove(); return; }
+        const word = read();
+        if (word) { try { await unlock(word); go(); return; } catch (_) { save(""); } }
+        ask(foot, (d, f) => { f.remove(); go(); }, f => f.remove());
+      });
+    }
   }
 })();
